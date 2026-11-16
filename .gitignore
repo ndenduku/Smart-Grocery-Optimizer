@@ -1,0 +1,30 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+credentials*
+secrets*
+*.pem
+*.key
+.aws/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local SQLite databases and sidecar files
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# macOS metadata
+.DS_Store

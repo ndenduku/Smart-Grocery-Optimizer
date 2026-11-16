@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ 'Edit' if item_id is not none else 'Add' }} pantry item</h2>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form class="fields" method="post" action="{{ '/pantry/' ~ item_id ~ '/edit' if item_id is not none else '/pantry' }}">
+    <label for="name">Name</label>
+    <input id="name" name="name" value="{{ values.get('name', '') }}" required>
+    <label for="category_id">Category</label>
+    <select id="category_id" name="category_id" required>
+        <option value="">Select a category</option>
+        {% for category in categories %}
+        <option value="{{ category.id }}" {% if (values.get('category_id', '') | string) == (category.id | string) %}selected{% endif %}>{{ category.name }}</option>
+        {% endfor %}
+    </select>
+    <label for="quantity">Quantity</label>
+    <input id="quantity" name="quantity" type="number" min="0" max="1000000" step="any" value="{{ values.get('quantity', '') }}" required>
+    <label for="unit">Unit (for example, lb or 15 oz can)</label>
+    <input id="unit" name="unit" value="{{ values.get('unit', '') }}" required>
+    <label for="unit_price">Price per unit ($)</label>
+    <input id="unit_price" name="unit_price" type="number" min="0" max="1000000" step="0.01" value="{{ values.get('unit_price', '') }}" required>
+    <div><button type="submit">Save item</button> <a href="/pantry">Cancel</a></div>
+</form>
+{% endblock %}
