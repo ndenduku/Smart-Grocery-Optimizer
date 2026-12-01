@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Catalog and shopping need setup</h2>
+<p role="status">An approved database upgrade and a configured local recipe profile are needed for these pages.</p>
+<p>No upgrade or profile creation has run automatically. Existing pantry, recipe, and plan features remain available where already configured.</p>
+{% include "setup_link.html" %}
+<p><a class="button" href="/pantry">Return to pantry</a></p>
+{% endblock %}

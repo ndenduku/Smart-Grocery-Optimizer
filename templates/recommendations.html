@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Recipe recommendations · Smart Grocery Optimizer{% endblock %}
+{% block content %}
+<h2>Recipes for you</h2>
+<p>Set your restrictions and preferences, then tell us which recipes you would choose. A small local model learns from that explicit feedback to rank new recipes. No paid AI service or background training is used.</p>
+{% if error %}<p class="error" role="alert">{{ error }} No recommendations were generated.</p>{% endif %}
+<form id="recommendation-form" method="post" action="/recommendations" data-storage-scope="{{ storage_scope }}" data-submitted="{{ 'yes' if submitted else 'no' }}">
+<input type="hidden" name="form_token" value="{{ form_token }}">
+<input type="hidden" name="history" value='{{ history_state|tojson }}'>
+<fieldset><legend>Dietary restrictions — hard filters</legend>
+<label>Eating pattern<select name="diet"><option value="">No eating-pattern restriction selected</option>{% for key,label in diets.items() %}<option value="{{ key }}" {% if filters and filters.diet == key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+<p>Avoid these listed ingredients:</p><div class="library-restrictions">{% for key,label in allergens.items() %}<label class="confirmation"><input type="checkbox" name="avoid" value="{{ key }}" {% if filters and key in filters.avoid %}checked{% endif %}><span>{{ label }}</span></label>{% endfor %}</div>
+<p>The model cannot override these choices. All {{ bundle.recipes|length }} source recipes have ingredient assessments using explicit rules or editorial reviews. Recipes excluded by a current check or needing review for a selected restriction will not be recommended; ambiguous ingredients can still limit results.</p>
+<p>The ranker can score every eligible recipe using your feedback. Dietary assessments are not training labels for your tastes, and publisher diet tags are not approvals.</p>
+<p class="notice">Checks cover listed source ingredients, not packaged-product allergens or cross-contact. Tree-nut screening does not cover coconut. Your separate saved planner ingredient profiles are not automatically applied to these source recipes; select restrictions here and review any local adaptation.</p>
+</fieldset>
+<fieldset><legend>What you enjoy — soft preferences</legend>
+<label>Preferred ingredient text (comma separated, up to eight phrases)<input name="preferred_ingredients" value="{{ preferences.ingredients|join(', ') }}" maxlength="240" placeholder="e.g. chickpeas, rice, tomato"></label>
+<div class="library-filter-grid"><label>Preferred country / cuisine<select name="favorite_country"><option value="">No preference</option>{% for country in countries %}<option value="{{ country.code }}" {% if preferences.country == country.code %}selected{% endif %}>{{ country.name.en }}</option>{% endfor %}</select></label>
+<label>Preferred recipe category<select name="favorite_category"><option value="">No preference</option>{% for category in categories %}<option value="{{ category }}" {% if preferences.category == category %}selected{% endif %}>{{ category|title }}</option>{% endfor %}</select></label></div>
+<p>These preferences influence ranking; they are not exclusions or allergy checks.</p>
+</fieldset>
+<p><button type="submit">Update recommendations</button> <button id="clear-recommendation-history" type="button">Clear choice history</button></p>
+<p id="recommendation-memory-status" role="status">Choice history is remembered in this browser for this local database/profile, up to 200 recipes. It is not account-synced. Without JavaScript it lasts only across these submitted pages.</p>
+</form>
+<script type="application/json" id="recommendation-history">{{ history_state|tojson }}</script>
+<script src="{{ url_for('static', path='/recommendations.js') }}" defer></script>
+<p id="recommendation-change-status" class="notice" role="status" hidden>Choices changed. Update recommendations before relying on the results.</p>
+{% if result %}<section id="recommendation-results" aria-labelledby="recommendation-heading">
+<h3 id="recommendation-heading">{{ 'Learning from your choices' if result.report.learned else 'Starting with your explicit preferences' }}</h3>
+<p>{{ result.report.positive }} “I'd choose this” · {{ result.report.negative }} “Not for me”. {% if not result.report.learned %}The learned model activates after at least eight distinct recipe choices, including at least three of each response. Until then, these are preference-rule suggestions, not learned recommendations.{% else %}A regularized logistic model was fitted to your retained feedback for this request. Scores are ranking signals, not calibrated probabilities of enjoyment.{% endif %}</p>
+<p>{{ result.report.eligible_unrated_count }} eligible, unrated recipes · {{ counts.excluded }} excluded and {{ counts.unknown }} needing review under your selected restrictions. Liked recipes stay available below; new suggestions show recipes you have not rated.</p>
+{% if dropped %}<p class="notice">{{ dropped }} old feedback record(s) were ignored because their source changed or is unavailable. They were not used for learning.</p>{% endif %}
+<section id="liked-recipes" aria-labelledby="liked-recipes-heading">
+<h3 id="liked-recipes-heading">Recipes you liked ({{ result.report.eligible_liked_count }})</h3>
+<p>Return to a recipe to read its instructions or review it for import. Your likes remain here while retained in this browser's choice history and eligible under your current restrictions.</p>
+{% if result.report.unavailable_liked_count %}<p class="notice">{{ result.report.unavailable_liked_count }} liked recipe(s) do not currently pass your dietary checks and are hidden here. Their feedback is retained; changing restrictions does not erase it.</p>{% endif %}
+<div class="task-grid">{% for row in result.liked %}{% set source = row.source %}<article class="task-card" data-liked-recipe="{{ source.slug }}">
+<span class="task-step">{{ source.category|title }} · {{ source.country }} · {{ source.prepMinutes + source.cookMinutes }} source minutes</span>
+<h4><a href="/recipe-library/{{ source.slug }}">{{ source.name.en }}</a></h4>
+<p>{{ source.summary.en }}</p>
+<a href="/recipe-library/{{ source.slug }}">Read recipe and review for import</a>
+<p><button type="submit" form="recommendation-form" name="feedback" value="{{ source.slug }}|{{ row.fingerprint }}|0|{{ row.choice_token }}">Change to not for me</button></p>
+</article>{% else %}<p>No liked recipes currently match your restrictions. Choose “I'd choose this” on a new suggestion to keep it here.</p>{% endfor %}</div>
+</section>
+<section id="new-recipe-suggestions" aria-labelledby="new-recipe-suggestions-heading">
+<h3 id="new-recipe-suggestions-heading">New suggestions</h3>
+<div class="task-grid">{% for row in result.rows %}{% set source = row.source %}<article class="task-card" data-new-recipe="{{ source.slug }}">
+<span class="task-step">{{ source.category|title }} · {{ source.country }} · {{ source.prepMinutes + source.cookMinutes }} source minutes</span>
+<h4><a href="/recipe-library/{{ source.slug }}">{{ source.name.en }}</a></h4>
+<p>{{ source.summary.en }}</p>
+<ul>{% for reason in row.reasons %}<li>{{ reason }}</li>{% endfor %}</ul>
+<span>Ranking score {{ '%.1f'|format(row.score*100) }} / 100</span>
+<p><button type="submit" form="recommendation-form" name="feedback" value="{{ source.slug }}|{{ row.fingerprint }}|1|{{ row.choice_token }}">I'd choose this</button> <button type="submit" form="recommendation-form" name="feedback" value="{{ source.slug }}|{{ row.fingerprint }}|0|{{ row.choice_token }}">Not for me</button></p>
+<a href="/recipe-library/{{ source.slug }}">Read source and review for import</a>
+</article>{% else %}<p>No new, unrated recipes currently pass these restrictions. Your eligible liked recipes remain above, even after you have rated every available suggestion. More dietary screening may make additional recipes available; there is no need to clear your history. <a href="/recipe-library">Browse the source library</a>; restrictions are never automatically relaxed.</p>{% endfor %}</div>
+</section>
+<details><summary>Model and evaluation report</summary>
+<p>Model {{ result.report.model_version }} · features {{ result.report.feature_version }} · {{ result.report.feedback_count }} retained choices · {{ result.report.dimensions }} weights · at most {{ result.report.epochs }} training passes per fit.</p>
+{% set evaluation = result.report.evaluation %}{% if evaluation.available %}
+<p>Diagnostic split: {{ evaluation.training_count }} earlier unique-recipe choices for training; {{ evaluation.heldout_count }} later choices held out. Live ranking then fits on all retained choices.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Recommendation diagnostic comparison"><table><thead><tr><th>Metric</th><th>Learned model</th><th>Baseline</th></tr></thead><tbody>
+<tr><td>Choice log loss (lower is better)</td><td>{{ '%.4f'|format(evaluation.model_log_loss) }}</td><td>{{ '%.4f'|format(evaluation.baseline_log_loss) }}</td></tr>
+<tr><td>NDCG@5 on held-out choices (higher is better)</td><td>{{ '%.4f'|format(evaluation.model_ndcg5) if evaluation.model_ndcg5 is not none else 'Undefined: no positive holdout choices' }}</td><td>{{ '%.4f'|format(evaluation.baseline_ndcg5) if evaluation.baseline_ndcg5 is not none else 'Undefined: no positive holdout choices' }}</td></tr>
+</tbody></table></div><p>Classification baseline: smoothed training choice rate. Ranking baseline: explicit preference rules with recipe-name ties. This report does not automatically switch models or establish an improvement.</p>
+{% else %}<p>{{ evaluation.reason }}</p>{% endif %}
+<p>Feedback is self-selected and browser-reported, with no randomized exposure logging. This small diagnostic is not an unbiased estimate of recommendation quality or a real-user study. No unselected recipe is treated as a negative example.</p>
+<p>Training receipt: <code>{{ result.report.training_fingerprint }}</code></p>
+<button type="button" id="download-recommendation-report">Download this report</button>
+</details>
+<script type="application/json" id="recommendation-report">{{ result.report|tojson }}</script>
+</section>{% else %}<p>Apply your choices to get suggestions. Viewing this page does not record clicks or train a model.</p>{% endif %}
+<p>Recommendations are discovery suggestions from the attributed UniTools source library. They are not priced grocery lists or accepted local recipes. Review/import a source before using it in the <a href="/budget-builder">budget meal builder</a>. Source macros remain reference-only.</p>
+{% endblock %}

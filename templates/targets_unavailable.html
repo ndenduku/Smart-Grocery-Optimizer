@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block content %}<h2>Nutrition targets need setup</h2>
+<p>Targets require database version 7 and an existing registered local owner configured with SMART_GROCERY_OWNER_ID.</p>
+<p>Requests never migrate your database or register an owner. See README.md for explicit setup.</p>
+{% include "setup_link.html" %}{% endblock %}

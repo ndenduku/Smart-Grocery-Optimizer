@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}<h2>{{ title }} — ingredient assessment</h2>
+<p>Exact listed IDs only. No listed exclusion is not an allergen or dietary-category guarantee. Soft matches never override exclusions, and incomplete coverage does not establish neutrality.</p>
+<form method="get"><label>Ingredient profile<select name="profile_id" required><option value="">Choose explicitly</option>{% for stored in profiles %}<option value="{{ stored.profile.id }}" {% if selected == stored.profile.id %}selected{% endif %}>{{ stored.profile.name }} · revision {{ stored.revision }}</option>{% endfor %}</select></label><button type="submit">Assess listed ingredients</button></form>
+<p><a href="/dietary-profiles">Manage profiles</a></p>
+{% if result %}<p>Profile {{ result.profile.profile.name }} · ID {{ result.profile.profile.id }} · revision {{ result.profile.revision }}.</p>
+{% if plan %}<p>Plan revision {{ result.review.stored.revision }}. Meals are assessed independently; there is no overall compliance result and no meals are changed.</p>
+{% for meal in result.meals %}<h3>{{ days[meal.entry.day] }} · {{ meal.entry.slot|title }}</h3>{% with snapshot=meal.snapshot %}{% include "dietary_result.html" %}{% endwith %}{% endfor %}
+{% else %}{% with snapshot=result %}{% include "dietary_result.html" %}{% endwith %}{% endif %}
+{% else %}<p>No profile selected. Choose a profile explicitly to assess.</p>{% endif %}
+<p><a href="{{ '/meal-plans/' if plan else '/recipes/' }}{{ identity }}">Back to {{ 'plan' if plan else 'recipe' }}</a></p>{% endblock %}

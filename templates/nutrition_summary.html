@@ -1,0 +1,8 @@
+{# The caller supplies summary, fields, ingredients and getattr for each scope. #}
+<div class="table-wrap" tabindex="0" role="region" aria-label="Planned nutrition table"><table>
+<thead><tr><th>Nutrient</th><th>Known subtotal</th><th>Total for planned food</th><th>Missing ingredient coverage</th></tr></thead>
+<tbody>{% for field, unit in fields.items() %}<tr>
+<th>{{ field }} ({{ unit }})</th><td>{{ getattr(summary.known_subtotal, field) }}</td>
+<td>{{ getattr(summary.total, field) if getattr(summary.total, field) is not none else 'Unknown' }}</td>
+<td>{% for identity in summary.missing_by_nutrient[field] %}{{ ingredients[identity].name }} {% else %}Complete for planned food{% endfor %}</td>
+</tr>{% endfor %}</tbody></table></div>

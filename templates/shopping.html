@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Package cost estimate</h2>
+<p>Choose a store and explicit packages for ingredient shortfalls. No product is selected automatically, and nothing is purchased or consumed.</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+{% if plan_recovery_id %}<p><a class="button" href="/meal-plans/{{ plan_recovery_id }}/edit">Edit and review this plan</a> · <a href="/meal-plans/{{ plan_recovery_id }}">Back to plan</a></p><p>Review changed recipes or replace unavailable meals, save the plan, then reopen its package estimate. No new estimate has been calculated.</p>{% endif %}
+{% if not snapshot %}
+<p>Start with a <a href="/groceries">grocery preview</a> or a <a href="/meal-plans">saved weekly plan</a>, then open its package estimate.</p>
+{% else %}
+{% if snapshot.plan_review %}<p>Saved plan: {{ snapshot.plan_review.stored.plan.name }}</p>{% endif %}
+<ul>{% for selection in snapshot.groceries.preview.selections %}<li>{{ selection.recipe.name }} · {{ selection.servings }} servings</li>{% endfor %}</ul>
+<form method="get" action="/shopping">
+    {% for name, value in source_fields %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endfor %}
+    <div class="filters">
+        <label>Store location<select name="store_id" required><option value="">Select a store</option>
+        {% for store in snapshot.stores %}<option value="{{ store.id }}" {% if snapshot.store and snapshot.store.id == store.id %}selected{% endif %}>{{ store.name }} · {{ store.location }}</option>{% endfor %}</select></label>
+        <label>Maximum price age (days)<input name="max_age_days" type="number" min="0" max="3650" step="1" value="{{ age_text }}" required></label>
+    </div>
+    <p><button type="submit">Load store packages</button> · <a href="/catalog">Manage manual catalog</a></p>
+</form>
+{% if snapshot.store %}
+<form method="get" action="/shopping">
+    {% for name, value in source_fields %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endfor %}
+    <input type="hidden" name="store_id" value="{{ snapshot.store.id }}">
+    <input type="hidden" name="max_age_days" value="{{ age_text }}">
+{% endif %}
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Package cost estimates table"><table>
+        <thead><tr><th>Ingredient</th><th>Shortfall</th><th>Choose package</th><th>Packages / surplus</th><th>Price assessment</th><th>Line estimate</th></tr></thead>
+        <tbody>{% for row in lines %}<tr>
+            <td>{{ row.ingredient.name }} · {{ row.ingredient.preparation_state }}</td>
+            <td>{{ row.missing ~ ' ' ~ row.unit if row.missing is not none else 'Needs pantry review' }}
+            {% if row.missing is none %}{% with review_items=row.review_items %}{% include "pantry_recovery_links.html" %}{% endwith %}{% endif %}</td>
+            <td>{% if snapshot.store and row.missing is not none and row.missing != '0' %}
+                <label>Package for {{ row.ingredient.name }}<select name="product_{{ row.ingredient.id }}"><option value="">Select a package</option>
+                {% for product in row.choices %}<option value="{{ product.id }}" {% if row.selected == product.id %}selected{% endif %}>{{ product.name }} · {{ product.contents.amount_in(row.unit) }} {{ row.unit }}</option>{% endfor %}</select></label>
+                {% if not row.choices %}<span>No compatible packages recorded.</span>{% endif %}
+                {% elif not snapshot.store %}Choose a store first.{% else %}No package selection needed.{% endif %}
+            </td>
+            <td>{% if row.purchase %}{{ row.purchase.purchase.package_count }} package(s) · {{ row.purchase.purchase.surplus.amount_in(row.unit) }} {{ row.unit }} surplus{% else %}—{% endif %}</td>
+            <td>{% if row.selection %}{{ row.selection.state|replace('_', ' ')|title }}
+                {% if row.selection.record %} · {{ row.selection.record.observation.status|title }}<br>{{ row.selection.record.observation.source }} · {{ row.selection.record.observation.observed_at.isoformat() }}{% endif %}
+                {% elif row.issue %}{{ row.issue|replace('_', ' ')|title }}{% else %}—{% endif %}</td>
+            <td>{{ usd(row.line.cost.amount_cents) if row.line and row.line.cost is not none else 'Unknown' }}</td>
+        </tr>{% endfor %}</tbody>
+    </table></div>
+{% if snapshot.store %}
+    <p><button type="submit">Calculate estimate</button></p>
+</form>
+{% endif %}
+{% if snapshot.estimate %}
+<h3>Estimated spending</h3>
+<p>As of {{ snapshot.estimate.as_of.isoformat() }} · USD · regular pre-tax package prices.</p>
+<dl class="stats"><div><dt>Known subtotal</dt><dd>{{ usd(snapshot.estimate.known_subtotal.amount_cents) }}</dd></div>
+<div><dt>Complete pre-tax estimate</dt><dd>{{ usd(snapshot.estimate.total.amount_cents) if snapshot.estimate.total is not none else 'Unavailable · incomplete inputs' }}</dd></div></dl>
+{% if snapshot.estimate.total is none %}<p class="notice" role="status">This is incomplete. The known subtotal is not a complete shopping total. Resolve missing packages, unusable prices, or pantry uncertainty before relying on it.</p>{% endif %}
+{% if snapshot.estimate.contains_estimated_prices %}<p role="status">Includes estimated prices. They have not become verified through freshness.</p>{% endif %}
+<p>Tax, deposits, promotions, loyalty conditions, shipping, fees, and stock availability are excluded. This is not a guaranteed checkout total or an optimized product choice.</p>
+{% endif %}
+<h3>Unresolved pantry records</h3>
+<ul>{% for item in snapshot.groceries.preview.unmapped_items %}<li>{{ item.name }} · {{ item.quantity }} {{ item.unit }} · <a href="/ingredients/pantry/{{ item.id }}/review">Review contents</a></li>
+{% else %}<li>No unresolved pantry records.</li>{% endfor %}</ul>
+{% endif %}
+{% endblock %}

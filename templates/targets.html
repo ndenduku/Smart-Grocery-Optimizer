@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}<h2>Your nutrition target sets</h2>
+<p>These user-entered bounds apply to all scheduled food at saved serving quantities. They are not per-person allocations or dietary recommendations.</p>
+<p><a href="/nutrition-targets/new">Create target set</a></p>
+{% for stored in sets %}<article><h3>{{ stored.targets.name }} · {{ stored.targets.period|title }}</h3>
+<p>Revision {{ stored.revision }}. {% for target in stored.targets.targets %}{{ target.nutrient }}: {{ target.lower if target.lower is not none else 'no minimum' }} to {{ target.upper if target.upper is not none else 'no maximum' }} {{ target.unit }}. {% endfor %}</p>
+<p><a href="/nutrition-targets/{{ stored.targets.id }}/edit">Edit</a> · <a href="/nutrition-targets/{{ stored.targets.id }}/delete">Delete</a></p></article>
+{% else %}<p>No target sets yet. No target values are supplied by default.</p>{% endfor %}
+<p>Choose a set explicitly from a saved plan's target-comparison page. Creating a set does not activate it.</p>{% endblock %}

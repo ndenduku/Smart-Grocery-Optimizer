@@ -1,0 +1,67 @@
+[
+  {
+    "case_id": "shared-package",
+    "input_fingerprint": "3ab5c4e078bbea9368041760d55a042fd7360f5f3b68787d8f81a9bb67d7d6d9",
+    "result_fingerprint": "2f57c92ea59f38186d4352ea4f1e0ddc6eca6bf5577e26c9bc9be710f2926d66"
+  },
+  {
+    "case_id": "shared-pantry",
+    "input_fingerprint": "21166617de4fe62c7dc8dcc3cfd4aebfc2a2e6ffdc913fd4579718e62514a188",
+    "result_fingerprint": "acc53100c4d0997bdd6352e900dc6e24f6b87f338bbf33c8bd2659da15a4293c"
+  },
+  {
+    "case_id": "zero-purchase",
+    "input_fingerprint": "18a41a979a4a6eee8e010e4d5a91ad4075d092d0c4347005fdd655f1ab7f9bff",
+    "result_fingerprint": "d29842d7e4562cd25ee8b5cf315c99b4112fe56d8b13a6991644257be55ced37"
+  },
+  {
+    "case_id": "fractional-servings",
+    "input_fingerprint": "26e918dc47d4466d4a8c0283a7cbc4cc2091511c44a98d2d1ac00f5c4110b2f2",
+    "result_fingerprint": "e99c3593870cb72553faaaf77fef7f94457c6374d2316444f9b58690c2a3f536"
+  },
+  {
+    "case_id": "sub-tick-precision",
+    "input_fingerprint": "a66e8f7701ab600bb6d092b89668f68f6d8c66d9d638fad623030af6fdfb7a82",
+    "result_fingerprint": "b146f55968de281dde936951b37f5fe93c931fe771c3a965edf260a3af34aff9"
+  },
+  {
+    "case_id": "estimated-rejected",
+    "input_fingerprint": "126723785f1039d5b5114c70fcf7399e3b00cf744285a03d176e380ec3fda8fe",
+    "result_fingerprint": "303f7dc60acbe70e3200f9d11676ec3253a61a0297f0e3f3ac26ae65deef8528"
+  },
+  {
+    "case_id": "estimated-allowed",
+    "input_fingerprint": "757a34521c9dec7b51238ddfd14b2a510338d649dee38767b916a33e74d78f5e",
+    "result_fingerprint": "f0cc5dfb12d6dd77daae101be290991035b315496bbf7d86ed425f6ef7de6d20"
+  },
+  {
+    "case_id": "stale-price",
+    "input_fingerprint": "3b260743d468ad5eed47c3b90180db0411ec8785354808116ec58f9ef944493e",
+    "result_fingerprint": "d108f1279e769b4b0e812385f68be48ad72b54872f0b5c9bb998b10d795883ba"
+  },
+  {
+    "case_id": "ambiguous-price",
+    "input_fingerprint": "67e920dd3890d60324abf6f00ede552d23206423984e5a5d82acaa0739656e8a",
+    "result_fingerprint": "468a49fead6b05ceeb5d61e5cbbc3035efb8a0af160ee011b09660ef1ee9080b"
+  },
+  {
+    "case_id": "all-locked",
+    "input_fingerprint": "46d359063f18daf6a2453bc95222baa51647571003d133dd743e3ed498bff917",
+    "result_fingerprint": "15c9e716817b026ef9064abf7812d8eb4ae519c82d0087a887b3c3577a0c4c29"
+  },
+  {
+    "case_id": "locked-over-budget",
+    "input_fingerprint": "d5a1dca9146e7969f8bfce13547293bc9a9ba347a84b057ad4af44436f36edac",
+    "result_fingerprint": "ccaaa75a4eb6b16451aa300f0140abcc73ba3bd0932e5b096400bc2639549d41"
+  },
+  {
+    "case_id": "repeat-cap",
+    "input_fingerprint": "2ea77ef09bec74b88db53ba3c5f04abe8d65977c3980804a390f4fffc1a60787",
+    "result_fingerprint": "87bb624a2e13ea23f323c9a9f95bb4ada06e1dd7f9a375c3ddcc0fadf02d5548"
+  },
+  {
+    "case_id": "unknown-stock",
+    "input_fingerprint": "9849ec605fc568b29ae55eafd6737ac10c1b4d2cae09aae9bd419ff6225978d6",
+    "result_fingerprint": "50ce8835ce0461f08f0a9a22a13a002f148b3e161ced96e09cc74472897cbdad"
+  }
+]

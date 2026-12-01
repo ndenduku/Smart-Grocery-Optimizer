@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Review {{ item.name }}</h2>
+<p>Currently listed: <strong>{{ item.quantity }} {{ item.unit }}</strong>.</p>
+<p>Enter the total usable contents across this entire pantry record, not the contents of one package. No conversion from the listed unit has been assumed.</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+{% if not ingredients %}<p>Create an ingredient on the <a href="/ingredients">ingredient review page</a> first.</p>{% endif %}
+<form class="fields" method="post" action="/ingredients/pantry/{{ item.id }}/review">
+    <input type="hidden" name="review_token" value="{{ review_token }}">
+    <label for="mapped-ingredient">Ingredient and preparation state</label>
+    <select id="mapped-ingredient" name="ingredient_id" required><option value="">Select an ingredient</option>
+    {% for ingredient in ingredients %}<option value="{{ ingredient.id }}" {% if values.get('ingredient_id') == ingredient.id %}selected{% endif %}>{{ ingredient.name }} · {{ ingredient.preparation_state }} · {{ ingredient.id }}</option>{% endfor %}
+    </select>
+    <label for="total-amount">Total usable amount</label>
+    <input id="total-amount" name="amount" type="text" inputmode="decimal" maxlength="26" value="{{ values.get('amount', '') }}" aria-describedby="precision-help" required>
+    <p id="precision-help">Use a nonnegative decimal. Precision: 1 mg, 0.001 ml, or 0.001 each. Unsupported conversions need an explicit review.</p>
+    <label for="mapped-unit">Unit</label>
+    <select id="mapped-unit" name="unit" required><option value="">Select a unit</option>
+    {% for unit in units %}<option value="{{ unit }}" {% if values.get('unit') == unit %}selected{% endif %}>{{ unit }}</option>{% endfor %}
+    </select>
+    <label for="mapping-note">How did you verify the total and ingredient?</label>
+    <textarea id="mapping-note" name="review_note" rows="3" required>{{ values.get('review_note', '') }}</textarea>
+    <label class="confirmation"><input type="checkbox" name="confirmed" value="yes" required> I reviewed the ingredient and total contents of this pantry record.</label>
+    <div><button type="submit">Save reviewed contents</button> <a href="/ingredients">Cancel</a></div>
+</form>
+<p>Saving updates only the reviewed mapping. Your original pantry quantity, unit, and price remain unchanged.</p>
+{% endblock %}

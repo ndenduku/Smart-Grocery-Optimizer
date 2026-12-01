@@ -3,7 +3,18 @@ body { margin: 0 auto; max-width: 1120px; padding: 24px; font-family: system-ui,
 header { border-bottom: 2px solid #cbd5cc; padding-bottom: 18px; }
 h1 { margin-bottom: 0; }
 header p { margin-top: 4px; }
-nav { display: flex; gap: 24px; }
+nav { display: flex; gap: 16px 24px; flex-wrap: wrap; }
+/* Keep all tasks visible and readable as navigation wraps on smaller screens. */
+.nav-group { flex: 1 1 240px; min-width: 0; }
+.nav-label { display: block; font-weight: 700; margin-bottom: 6px; }
+.nav-group > div { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+nav a[aria-current="page"] { font-weight: 700; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.skip-link { position: absolute; top: -100px; padding: 8px; background: white; z-index: 1; }
+.skip-link:focus { top: 8px; }
+/* Give repeated review links distinct accessible names without visual clutter. */
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.workflow-steps { padding-left: 24px; }
+.workflow-steps > li { padding-left: 8px; margin-bottom: 20px; }
 a { color: #215d42; }
 main { padding-top: 12px; }
 button, .button { display: inline-block; border: 0; border-radius: 4px; background: #215d42; color: white; padding: 9px 14px; font: inherit; cursor: pointer; text-decoration: none; }
@@ -12,6 +23,16 @@ input, select { display: block; padding: 9px; font: inherit; border: 1px solid #
 .fields > div { margin-top: 12px; }
 .filters { display: flex; gap: 16px; align-items: end; flex-wrap: wrap; }
 .table-wrap { overflow-x: auto; }
+/* Keep scrolling local to tables and long user-entered text inside the viewport. */
+.table-wrap { max-width: 100%; }
+h1, h2, h3, p, label, dd { overflow-wrap: anywhere; }
+fieldset { min-width: 0; }
+@media (max-width: 480px) {
+    body { padding: 12px; }
+    th, td { padding: 8px; }
+    .actions { white-space: normal; }
+    .actions form { display: block; margin: 8px 0 0; }
+}
 table { width: 100%; border-collapse: collapse; background: white; }
 th, td { text-align: left; padding: 12px; border-bottom: 1px solid #d6ddd6; }
 th { background: #e8eee7; }
@@ -23,3 +44,84 @@ th { background: #e8eee7; }
 .stats div { padding: 16px; background: #e8eee7; border-radius: 4px; }
 dd { margin: 4px 0 0; font-size: 1.4rem; font-weight: bold; }
 :focus-visible { outline: 3px solid #986c00; outline-offset: 3px; }
+/* Review forms use the same controls, with room for provenance and confirmation. */
+textarea { padding: 9px; font: inherit; border: 1px solid #9ca99f; border-radius: 4px; width: 100%; }
+.confirmation { display: flex; align-items: flex-start; gap: 10px; }
+.confirmation input { flex: 0 0 auto; margin-top: 6px; }
+td, li { overflow-wrap: anywhere; }
+/* Recipe ingredient rows wrap on narrow screens while retaining form order. */
+.recipe-fields { display: grid; gap: 16px; }
+.recipe-line { display: flex; gap: 14px; flex-wrap: wrap; align-items: end; margin: 16px 0; padding: 16px; border: 1px solid #9ca99f; border-radius: 4px; }
+.recipe-line label { flex: 1 1 160px; min-width: 0; }
+.recipe-line input, .recipe-line select { width: 100%; }
+button:disabled { opacity: 0.55; cursor: default; }
+.notice { padding: 12px; background: #fff3cc; border-left: 4px solid #986c00; }
+/* The checklist remains usable on a phone and on paper; checkmarks stay local. */
+.shopping-checklist { list-style: none; padding: 0; }
+.shopping-checklist li { padding: 12px 0; border-bottom: 1px solid #d6ddd6; }
+.shopping-checklist label { display: flex; gap: 12px; align-items: baseline; cursor: pointer; }
+.shopping-checklist input { flex: 0 0 auto; }
+.shopping-checklist input:checked + span { text-decoration: line-through; }
+@media print {
+    body:has(.grocery-checklist) { max-width: none; padding: 0; background: white; color: black; }
+    body:has(.grocery-checklist) header, .grocery-checklist .screen-only { display: none; }
+    .grocery-checklist li { break-inside: avoid; }
+    .grocery-checklist .notice { background: white; color: black; border: 2px solid black; }
+}
+
+/* Shared visual language: no remote fonts, assets or client-side framework. */
+:root { --ink: #203d31; --muted: #56665c; --line: #dbe3db; --surface: #fff; }
+body { max-width: 1240px; background: #f2f5ef; color: var(--ink); }
+header { padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+header h1 { margin-top: 0; font-size: clamp(1.6rem, 4vw, 2.25rem); letter-spacing: -0.04em; }
+header > p { color: var(--muted); }
+.data-label { display: inline-block; padding: 5px 10px; border-radius: 20px; background: #edf3e8; font-size: 0.85rem; }
+nav { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+.nav-label { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.nav-group > div { gap: 6px; }
+nav a { padding: 7px 10px; border-radius: 7px; text-decoration: none; }
+nav a:hover { background: #f0f5ed; }
+nav a[aria-current="page"] { background: #e4efdf; }
+main { margin-top: 24px; padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; }
+main > h2:first-child { margin-top: 0; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -0.03em; }
+button, .button { border-radius: 8px; min-height: 44px; }
+button:hover:not(:disabled), .button:hover { background: #17472f; }
+.danger:hover:not(:disabled) { background: #792626; }
+input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select { min-height: 44px; }
+.fields { max-width: 560px; }
+.fields > label { margin-top: 6px; font-weight: 600; }
+.table-wrap { border: 1px solid var(--line); border-radius: 10px; margin: 20px 0; }
+th { font-size: 0.9rem; }
+tbody tr:last-child > * { border-bottom: 0; }
+.notice, .error { border-radius: 8px; }
+.task-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 28px 0; }
+.task-card { display: flex; flex-direction: column; gap: 10px; padding: 22px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; background: #f6f9f3; }
+.task-card:hover { border-color: #215d42; background: #edf4e8; }
+.task-card strong { font-size: 1.2rem; }
+.task-card > span:last-child { color: var(--muted); }
+.task-step { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; }
+.source-observation { padding: 16px 0; border-bottom: 1px solid var(--line); }
+/* Place narrow-screen overrides after base rules so desktop defaults cannot win. */
+.library-filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 16px; }
+.library-filter-grid label, .library-filters fieldset > label { min-width: 0; }
+.library-filters input:not([type="checkbox"]), .library-filters select { width: 100%; }
+.library-restrictions { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+.library-cards h4 { margin: 0; font-size: 1.2rem; }
+.library-pagination { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.library-filters details { margin: 16px 0; }
+@media (max-width: 640px) {
+    body { padding: 10px; }
+    header, main { padding: 16px; border-radius: 12px; }
+    .task-grid { grid-template-columns: 1fr; }
+    th, td { padding: 8px; }
+    .actions { white-space: normal; }
+    .actions form { display: block; margin: 8px 0 0; }
+    .recipe-line { padding: 12px; }
+}
+/* The visual shell should never frame or tint the printed shopping sheet. */
+@media print {
+    body:has(.grocery-checklist) main { border: 0; border-radius: 0; margin: 0; padding: 0; }
+    body:has(.simple-grocery-list) { max-width: none; padding: 0; background: white; color: black; }
+    body:has(.simple-grocery-list) header, body:has(.simple-grocery-list) main > :not(.simple-grocery-list), .simple-grocery-list .screen-only { display: none; }
+    body:has(.simple-grocery-list) main { border: 0; margin: 0; padding: 0; }
+}

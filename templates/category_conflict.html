@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<h2>Category change not saved</h2><p class="error" role="alert">{{ error }}</p>
+<p><a href="/categories/{{ category_id }}/edit">Reload and review current category</a> · <a href="/categories">Back to categories</a></p>
+{% endblock %}

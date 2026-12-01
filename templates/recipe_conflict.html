@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Recipe changed</h2>
+<p class="error" role="alert">A newer recipe revision exists. Your change was not saved. Reload and review it before trying again.</p>
+<p><a class="button" href="/recipes/{{ recipe_id }}">Reload recipe</a></p>
+{% endblock %}

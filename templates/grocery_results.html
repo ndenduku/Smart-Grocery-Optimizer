@@ -1,0 +1,26 @@
+{# Shared results keep saved-plan and ad-hoc previews consistent. #}
+<h3>Current ingredient requirements</h3>
+<ul>{% for selection in preview.selections %}<li>{{ selection.recipe.name }} · {{ selection.servings }} servings</li>{% endfor %}</ul>
+{% if not preview.complete %}
+<p class="notice" role="status">This preview is incomplete. Unresolved or incompatible pantry contents need review before treating the shortfalls as a final grocery list.</p>
+{% endif %}
+<div class="table-wrap" tabindex="0" role="region" aria-label="Ingredient shortfalls table"><table>
+    <thead><tr><th>Ingredient</th><th>Required</th><th>Reviewed stock</th><th>Stock used in preview</th><th>Shortfall</th></tr></thead>
+    <tbody>{% for row in rows %}<tr>
+        <td>{{ ingredient_names[row.ingredient_id].name }} · {{ ingredient_names[row.ingredient_id].preparation_state }}</td>
+        <td>{{ row.required }} {{ row.unit }}</td>
+        {% if row.conflicting_dimensions %}
+        <td colspan="3">Needs review: pantry stock uses incompatible dimensions ({{ row.conflicting_dimensions|join(', ') }}). No conversion or shortfall has been assumed.
+        {% with review_items=row.review_items %}{% include "pantry_recovery_links.html" %}{% endwith %}</td>
+        {% else %}
+        <td>{{ row.available }} {{ row.unit }}</td><td>{{ row.used }} {{ row.unit }}</td><td>{{ row.missing }} {{ row.unit }}</td>
+        {% endif %}
+    </tr>{% endfor %}</tbody>
+</table></div>
+{% if not has_shortfall and not has_conflicts %}<p>Reviewed compatible stock covers all selected requirements. Check unresolved inventory below before relying on this preview.</p>{% endif %}
+<p>Shortfalls are ingredient quantities, not store products or package counts. Prices and spending have not been calculated.</p>
+<h3>Unresolved pantry items</h3>
+<p>These items have no reviewed ingredient and quantity mapping, so they were excluded from available stock.</p>
+<ul>{% for item in preview.unmapped_items %}<li>{{ item.name }} · {{ item.quantity }} {{ item.unit }} · <a href="/ingredients/pantry/{{ item.id }}/review">Review contents</a></li>
+{% else %}<li>No unresolved pantry items.</li>{% endfor %}</ul>
+<p>Results use current recipes and reviewed stock. Recalculate after changing either.</p>

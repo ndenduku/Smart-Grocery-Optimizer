@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}<h2>Planner needs setup</h2>
+<p>The planner requires database version 8 and an existing registered SMART_GROCERY_OWNER_ID.</p>
+<p>Opening this page does not migrate the database or register an owner. See README.md for explicit setup.</p>
+{% include "setup_link.html" %}{% endblock %}

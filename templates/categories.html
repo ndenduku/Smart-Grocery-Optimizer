@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block content %}
+<h2>Pantry categories</h2>
+<p>Categories organize pantry items and reports. Renaming keeps existing item assignments and reviewed ingredient contents.</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<div class="table-wrap" tabindex="0" role="region" aria-label="Pantry categories table"><table><thead><tr><th>Category</th><th>Pantry items</th><th>Action</th></tr></thead><tbody>
+{% for category in categories %}<tr><td>{{ category.name }}</td><td>{{ category.pantry_count }}</td><td><a href="/categories/{{ category.id }}/edit">Rename<span class="visually-hidden"> {{ category.name }}</span></a></td></tr>
+{% else %}<tr><td colspan="3">No categories yet. Create your first category below, then add pantry items.</td></tr>{% endfor %}
+</tbody></table></div>
+<h3 id="create-category">Create a category</h3>
+<p>Names must be unique exactly as written; letter case is preserved. Saving creates only the category you enter.</p>
+<form class="fields" method="post" action="/categories"><input type="hidden" name="form_token" value="{{ form_token }}">
+<label for="category-name">Category name</label><input id="category-name" name="name" value="{{ name }}" maxlength="100" required>
+<div><button type="submit">Create category</button></div></form>
+<p><a href="/pantry/new">Add a pantry item</a> · <a href="/pantry">Back to pantry</a></p>
+{% endblock %}

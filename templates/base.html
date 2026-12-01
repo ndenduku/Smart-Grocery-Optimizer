@@ -3,19 +3,37 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Budget &amp; Pantry — CS 348</title>
+    <title>{% block title %}Smart Grocery Optimizer{% endblock %}</title>
     <link rel="stylesheet" href="{{ url_for('static', path='/styles.css') }}">
+    <script src="{{ url_for('static', path='/accessibility.js') }}" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 <header>
-    <h1>Budget &amp; Pantry</h1>
-    <p>CS 348 · Stage 2</p>
+    <h1>Smart Grocery Optimizer</h1>
+    <p>Plan meals, use your pantry, and build your grocery list.</p>
+    <span class="data-label">Local app · Manual data and reviewed external price observations</span>
+    {% set current_store = shopping_store(request) %}
+    <p class="shopping-location">{% if current_store %}Default shopping store: <strong>Walmart — Mountain View, California</strong> · <a href="/stores">Change store</a>{% else %}<a href="/stores">Choose your shopping store</a>{% endif %}</p>
+    {# Group tasks without hiding navigation behind JavaScript or menu controls. #}
+    {% macro nav_link(path, label) -%}
+    <a href="{{ path }}"{% if request.url.path == path %} aria-current="page"{% endif %}>{{ label }}</a>
+    {%- endmacro %}
     <nav aria-label="Main navigation">
-        <a href="/pantry">Pantry</a>
-        <a href="/pantry/new">Add item</a>
-        <a href="/reports">Reports</a>
+        <div class="nav-group" role="group" aria-labelledby="nav-planning">
+            <span id="nav-planning" class="nav-label">Plan and shop</span>
+            <div>{{ nav_link('/stores', 'Shopping store') }}{{ nav_link('/grocery-list', 'Simple grocery list') }}{{ nav_link('/budget-builder', 'Budget meal builder') }}{{ nav_link('/guide', 'Getting started') }}{{ nav_link('/planner', 'Planner') }}{{ nav_link('/meal-plans', 'Meal plans') }}{{ nav_link('/groceries', 'Grocery preview') }}</div>
+        </div>
+        <div class="nav-group" role="group" aria-labelledby="nav-food">
+            <span id="nav-food" class="nav-label">Food and inventory</span>
+            <div>{{ nav_link('/pantry', 'Pantry') }}{{ nav_link('/pantry/new', 'Add item') }}{{ nav_link('/categories', 'Categories') }}{{ nav_link('/ingredients', 'Ingredient review') }}{{ nav_link('/recipes', 'Recipes') }}{{ nav_link('/recipe-library', 'Recipe library') }}{{ nav_link('/recommendations', 'Recipes for you') }}{{ nav_link('/reports', 'Reports') }}</div>
+        </div>
+        <div class="nav-group" role="group" aria-labelledby="nav-sources">
+            <span id="nav-sources" class="nav-label">Prices and preferences</span>
+            <div>{{ nav_link('/catalog', 'Store catalog') }}{{ nav_link('/nutrition', 'Nutrition sources') }}{{ nav_link('/nutrition-targets', 'Nutrition targets') }}{{ nav_link('/dietary-profiles', 'Ingredient profiles') }}</div>
+        </div>
     </nav>
 </header>
-<main>{% block content %}{% endblock %}</main>
+<main id="main-content" tabindex="-1">{% block content %}{% endblock %}</main>
 </body>
 </html>

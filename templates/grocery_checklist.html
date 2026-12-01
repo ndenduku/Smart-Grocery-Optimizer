@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="grocery-checklist">
+<h2>{{ 'Grocery checklist' if preview.complete else 'Draft grocery checklist — review needed' }}</h2>
+<p>{{ review.stored.plan.name }} · Week starting {{ review.stored.plan.week_start }}</p>
+{% if not preview.complete %}<p class="notice" role="status">This list is incomplete. Review the unresolved items below before relying on these quantities.</p>{% endif %}
+<p>Amounts below are ingredient shortfalls after subtracting reviewed pantry stock once across this plan. Checkmarks apply to this page only and are not saved.</p>
+{% if shopping_rows %}
+<ul class="shopping-checklist" aria-label="Ingredients needed">
+{% for row in shopping_rows %}<li><label><input type="checkbox"><span><strong>{{ ingredient_names[row.ingredient_id].name }}</strong> · {{ ingredient_names[row.ingredient_id].preparation_state }} — {{ row.missing }} {{ row.unit }}</span></label></li>{% endfor %}
+</ul>
+{% elif preview.complete %}<p>Nothing to add: reviewed pantry stock covers all planned ingredients.</p>
+{% else %}<p>No confirmed shortfalls to list yet. Unresolved quantities below still need review.</p>{% endif %}
+{% if has_conflicts %}<h3>Quantities needing review</h3><ul>{% for row in rows if row.conflicting_dimensions %}<li>{{ ingredient_names[row.ingredient_id].name }} · {{ ingredient_names[row.ingredient_id].preparation_state }}: required {{ row.required }} {{ row.unit }}, but pantry stock uses {{ row.conflicting_dimensions|join(', ') }}. Shortfall is unknown.
+{% with review_items=row.review_items %}{% include "pantry_recovery_links.html" %}{% endwith %}</li>{% endfor %}</ul>{% endif %}
+{% if preview.unmapped_items %}<h3>Unresolved pantry items</h3><ul>{% for item in preview.unmapped_items %}<li>{{ item.name }} · {{ item.quantity }} {{ item.unit }} · <a href="/ingredients/pantry/{{ item.id }}/review">Review contents</a></li>{% endfor %}</ul>{% endif %}
+<p>These are ingredient quantities, not package counts or a priced shopping total. Stock is not reserved or consumed. Reload after changing recipes, servings or pantry contents.</p>
+<div class="screen-only">
+<p><button type="button" id="print-grocery-list">Print checklist</button> · Use your browser’s print menu if needed.</p>
+<p><a href="/meal-plans/{{ review.stored.plan.id }}/groceries">View full ingredient calculation</a> · <a href="/shopping?plan_id={{ review.stored.plan.id|urlencode }}">Choose store packages and estimate cost</a> · <a href="/meal-plans/{{ review.stored.plan.id }}">Back to plan</a></p>
+</div>
+</article>
+{# Printing is the only script action; checking an item never sends a request. #}
+<script>document.getElementById('print-grocery-list').addEventListener('click', () => window.print());</script>
+{% endblock %}

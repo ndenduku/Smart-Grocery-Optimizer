@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ store.name }}</h2><p>{{ store.location }} · {{ store.currency }}</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<h3>Reviewed packages</h3>
+<p><a href="/catalog/stores/{{ store.id }}/import-prices">Import prices from CSV</a> · Preview and confirm prices for existing reviewed packages.</p>
+<ul>{% for product in products %}{% set unit = display_units[product.contents.dimension] %}
+<li><a href="/catalog/stores/{{ store.id }}/products/{{ product.id }}">{{ product.name }}</a> · {{ product.contents.amount_in(unit) }} {{ unit }} per package</li>
+{% else %}<li>No packages recorded for this store.</li>{% endfor %}</ul>
+<h3>Add a reviewed package</h3>
+<p>Enter total usable contents of one purchasable package. Do not infer mass from volume or copy a different package size. Corrections need a new entry.</p>
+{% if not ingredients %}<p><a href="/ingredients">Create a canonical ingredient</a> before adding a package.</p>{% endif %}
+<form class="fields" method="post" action="/catalog/stores/{{ store.id }}/products">
+    <input type="hidden" name="form_token" value="{{ form_token }}">
+    <label for="product-name">Package name</label><input id="product-name" name="name" value="{{ values.get('name', '') }}" required>
+    <label for="package-ingredient">Ingredient and preparation state</label>
+    <select id="package-ingredient" name="ingredient_id" required><option value="">Select an ingredient</option>
+    {% for ingredient in ingredients %}<option value="{{ ingredient.id }}" {% if values.get('ingredient_id') == ingredient.id %}selected{% endif %}>{{ ingredient.name }} · {{ ingredient.preparation_state }} · {{ ingredient.id[:8] }}</option>{% endfor %}</select>
+    <label for="package-amount">Total contents per package</label><input id="package-amount" name="amount" inputmode="decimal" maxlength="26" value="{{ values.get('amount', '') }}" required>
+    <label for="package-unit">Unit</label><select id="package-unit" name="unit" required><option value="">Select a unit</option>
+    {% for unit in units %}<option value="{{ unit }}" {% if values.get('unit') == unit %}selected{% endif %}>{{ unit }}</option>{% endfor %}</select>
+    <label for="mapping-source">Mapping source</label><input id="mapping-source" name="mapping_source" value="{{ values.get('mapping_source', '') }}" required>
+    <label for="mapping-note">How did you verify the ingredient and contents?</label><textarea id="mapping-note" name="mapping_note" required>{{ values.get('mapping_note', '') }}</textarea>
+    <label class="confirmation"><input type="checkbox" name="confirmed" value="yes" required> I reviewed the ingredient and total contents of one package.</label>
+    <div><button type="submit">Save package</button></div>
+</form>
+<p><a href="/catalog">Back to stores</a></p>
+{% endblock %}

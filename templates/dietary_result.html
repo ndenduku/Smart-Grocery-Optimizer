@@ -1,0 +1,11 @@
+{# snapshot contains one visible recipe assessment; hard and soft results stay separate. #}
+<article><h3>{{ snapshot.context.recipe.recipe.name }}</h3>
+<p>Recipe revision {{ snapshot.assessment.recipe_revision }} · {{ snapshot.assessment.requested_servings }} servings.</p>
+<p><strong>Exclusion result: {{ snapshot.assessment.hard_status|replace('_', ' ')|capitalize }}</strong> · Coverage: {{ snapshot.assessment.coverage_status }}.</p>
+{% for label, ids in [('Excluded matches',snapshot.assessment.matched_excluded_ids),('Preferred matches',snapshot.assessment.matched_preferred_ids),('Avoided matches (soft)',snapshot.assessment.matched_avoided_ids)] %}
+<p>{{ label }}: {% for id in ids %}{{ snapshot.context.catalog[id].name if id in snapshot.context.catalog else id }} ({{ id }}) {% else %}None listed{% endfor %}.</p>{% endfor %}
+{% if snapshot.assessment.coverage_reasons %}<ul>{% for reason in snapshot.assessment.coverage_reasons %}<li>{{ reason|replace('_', ' ')|capitalize }}</li>{% endfor %}</ul>{% endif %}
+{% for note in snapshot.assessment.unresolved_notes %}<p>Unresolved component: {{ note }}</p>{% endfor %}
+{% if snapshot.assessment.unresolved_ingredient_ids %}<p>Unresolved IDs: {{ snapshot.assessment.unresolved_ingredient_ids|join(', ') }}</p>{% endif %}
+{% if snapshot.context.latest %}<p>Your review revision {{ snapshot.context.latest.revision }} · {{ snapshot.context.latest.reviewed_at }} · {{ snapshot.context.latest.review.review_note }}</p>{% endif %}
+<p><a href="/recipes/{{ snapshot.assessment.recipe_id }}/ingredient-review">Review current ingredients</a></p></article>

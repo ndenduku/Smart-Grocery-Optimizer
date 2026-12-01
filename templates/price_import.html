@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Import prices · Smart Grocery Optimizer{% endblock %}
+{% block content %}
+<h2>Import prices for {{ store.name }}</h2>
+<p>{{ store.location }} · USD · Manually supplied CSV; this does not fetch live store data.</p>
+<p>Paste CSV from your own file. Use reviewed product IDs listed below, regular whole-package prices before tax, and dates with a timezone. Import up to 100 rows and 64,000 characters. Each product may appear once per batch.</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<p>Exact header: <code>{{ header }}</code></p>
+<p>Use <code>estimated</code> or <code>verified</code> for status. “Verified” is your source declaration, not an independent app check. Expiry may be blank. Quote fields containing commas. Future observations are rejected; old observations retain their dates and may be stale for estimates.</p>
+<form method="post" class="fields">
+<input type="hidden" name="form_token" value="{{ form_token }}">
+<label for="csv-text">CSV contents</label>
+<textarea id="csv-text" name="csv_text" rows="10" maxlength="64000" required spellcheck="false">{{ csv_text }}</textarea>
+<div><button type="submit">Preview prices</button></div>
+</form>
+{% if confirmation %}
+<h3>Review before saving</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Price import preview"><table>
+<thead><tr><th>Product</th><th>Package contents</th><th>Price</th><th>Status</th><th>Source</th><th>Observed</th><th>Expires</th></tr></thead><tbody>
+{% for row in rows %}<tr><td>{{ row.product_id }}</td><td>{% set unit = display_units[row.package_contents.dimension] %}{{ row.package_contents.amount_in(unit) }} {{ unit }}</td><td>{{ usd(row.price.amount_cents) }}</td><td>{{ row.status }}</td><td>{{ row.source }} · {{ row.source_reference }}</td><td>{{ row.observed_at }}</td><td>{{ row.valid_until or 'Not supplied' }}</td></tr>{% endfor %}
+</tbody></table></div>
+<p>Saving appends {{ rows|length }} observation(s). It does not overwrite history, change packages or confirm availability. Editing the CSV above requires another preview.</p>
+<form method="post" class="fields">
+<input type="hidden" name="action" value="save"><input type="hidden" name="form_token" value="{{ confirmation }}">
+<input type="hidden" name="csv_text" value="{{ csv_text }}">
+<label class="confirmation"><input type="checkbox" name="confirmed" value="yes" required> I reviewed these regular pre-tax package prices, store, dates and declared sources.</label>
+<div><button type="submit">Confirm and save prices</button></div>
+</form>
+{% endif %}
+<h3>Reviewed product IDs for this store</h3>
+<ul>{% for product in products %}<li><code>{{ product.id }}</code> — {{ product.name }}</li>{% else %}<li>Add reviewed packages to this store before importing prices.</li>{% endfor %}</ul>
+<p><a href="/catalog/stores/{{ store.id }}">Back to store catalog</a></p>
+{% endblock %}

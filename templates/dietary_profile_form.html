@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}<h2>{{ 'Edit' if identity else 'Create' }} ingredient profile</h2>
+<p>Exclusions block a directly listed ID. Prefer and avoid are soft signals. Different IDs, including raw/cooked forms and same-name records, remain separate; choose each intended identity explicitly.</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form method="post" action="{{ '/dietary-profiles/' ~ identity ~ '/edit' if identity else '/dietary-profiles' }}">
+<input type="hidden" name="form_token" value="{{ form_token }}"><input type="hidden" name="revision" value="{{ revision }}">
+<label>Profile name<input name="name" value="{{ values.get('name', '') }}" required></label>
+{% for item in ingredients %}<label>{{ item.name }} · {{ item.preparation_state }} · ID {{ item.id }}
+<select name="rule_{{ item.id }}">{% for value, label in [('none','No rule'),('exclude','Hard exclusion'),('prefer','Prefer'),('avoid','Avoid (soft preference)')] %}<option value="{{ value }}" {% if values.get('rule_' ~ item.id, 'none') == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>{% else %}<p>No canonical ingredients exist yet. An empty profile is allowed.</p>{% endfor %}
+<label><input type="checkbox" name="confirmed" value="yes" required>I reviewed these explicit ingredient choices for all selected food.</label>
+<button type="submit">Save profile</button></form><p><a href="/dietary-profiles">Back to profiles</a></p>{% endblock %}

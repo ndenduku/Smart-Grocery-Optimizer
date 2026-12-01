@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}<h2>Your ingredient profiles</h2>
+<p>Hard exclusions and soft preferences match explicit canonical IDs. No profile is selected automatically and no dietary category is inferred.</p>
+<p><a href="/dietary-profiles/new">Create profile</a></p>
+{% for stored in profiles %}<article><h3>{{ stored.profile.name }}</h3><p>Revision {{ stored.revision }} · {{ stored.profile.excluded_ids|length }} hard exclusions · {{ stored.profile.preferences|length }} soft choices.</p>
+<p><a href="/dietary-profiles/{{ stored.profile.id }}/edit">View and edit choices</a> · <a href="/dietary-profiles/{{ stored.profile.id }}/delete">Delete</a></p></article>{% else %}<p>No profiles yet.</p>{% endfor %}
+<p>Select a profile explicitly from a recipe or saved plan's ingredient-assessment page.</p>{% endblock %}

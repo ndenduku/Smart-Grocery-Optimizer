@@ -1,0 +1,35 @@
+{% extends "base.html" %}{% block content %}<h2>Build a meal proposal</h2>
+<p>Choose a store first, then request slots and explicit candidate recipes. The greedy baseline favours the lowest additional whole-package cost while enforcing your entered hard constraints. It may get stuck even when another combination would work.</p>
+{% if not options.stores %}<p class="notice" role="status">No stores are available yet. <a href="/catalog#register-store">Register a store location</a> to use the planner, or <a href="/meal-plans/new">create a meal plan manually</a> without store pricing.</p>{% endif %}
+{% if not options.recipes %}<p class="notice" role="status">No visible recipes are available to this profile. <a href="/recipes/new">Create a recipe</a> before requesting a proposal, starting with <a href="/ingredients#create-ingredient">ingredient identities</a> if needed.</p>{% endif %}
+<form method="get" action="/planner"><label>Store<select name="store_id" required><option value="">Choose explicitly</option>{% for store in options.stores %}<option value="{{ store.id }}" {% if options.store_id == store.id %}selected{% endif %}>{{ store.name }} · {{ store.location }}</option>{% endfor %}</select></label><button type="submit" {% if not options.stores %}disabled{% endif %}>Load store packages and planner form</button></form>
+<p>Changing stores reloads the input form. Choose the store before entering the rest of your plan.</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+{% if options.store_id %}
+<form method="post" action="/planner/preview">
+<input type="hidden" name="planning_scope" value="{{ planning_scope }}"><input type="hidden" name="form_token" value="{{ form_token }}">
+<label>Week starting Monday<input type="date" name="week_start" value="{{ value('week_start') }}" required></label>
+<label>Budget for new regular pre-tax purchases (USD)<input name="budget" inputmode="decimal" value="{{ value('budget') }}" required></label>
+<label>Maximum price age in whole days (0–3650)<input name="max_age_days" value="{{ value('max_age_days') }}" required></label>
+<label>Allow estimated prices<select name="allow_estimated" required><option value="">Choose explicitly</option>{% for key,label in [('no','Verified only'),('yes','Allow verified and estimated')] %}<option value="{{ key }}" {% if value('allow_estimated') == key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+<label>Optional maximum occurrences per recipe<input name="repeat_cap" value="{{ value('repeat_cap') }}"></label>
+<label>Optional hard nutrition bounds<select name="target_set_id"><option value="">No nutrition constraints</option>{% for stored in options.targets %}<option value="{{ stored.targets.id }}" {% if value('target_set_id') == stored.targets.id %}selected{% endif %}>{{ stored.targets.name }} · {{ stored.targets.period }} · revision {{ stored.revision }}</option>{% endfor %}</select></label>
+<label>Optional ingredient profile<select name="profile_id"><option value="">No ingredient profile</option>{% for stored in options.profiles %}<option value="{{ stored.profile.id }}" {% if value('profile_id') == stored.profile.id %}selected{% endif %}>{{ stored.profile.name }} · revision {{ stored.revision }}</option>{% endfor %}</select></label>
+<p>Selected nutrition bounds are hard constraints for this run. They cover all requested food at the saved serving quantities, not per-person portions or complete intake. Daily bounds apply to requested days only. Exclusions cannot be relaxed by preferences; configured preferences require reviewed ingredient coverage.</p>
+<h3>Requested slots and allowed recipes</h3>
+<p>Check each requested slot and enter exact servings (decimal or fraction). Select one or more allowed recipes using the multiple-choice list. A lock must also be among that slot's allowed recipes. At most 100 unique candidate recipes are supported overall. An explicitly empty allowed list produces an explained incomplete result.</p>
+{% for day in range(7) %}<details {% if day == 0 %}open{% endif %}><summary>{{ days[day] }}</summary>
+{% for slot in slots %}{% set suffix = day|string ~ '_' ~ slot %}{% set position = day|string ~ ':' ~ slot %}
+<fieldset><legend>{{ slot|title }}</legend>
+<label><input type="checkbox" name="position" value="{{ position }}" {% if chosen('position', position) %}checked{% endif %}>Request {{ days[day] }} {{ slot }}</label>
+<label>Servings<input name="servings_{{ suffix }}" value="{{ value('servings_' ~ suffix) }}"></label>
+<label>Allowed recipes<select multiple name="candidates_{{ suffix }}" size="3">{% for stored in options.recipes %}<option value="{{ stored.recipe.id }}" {% if chosen('candidates_' ~ suffix, stored.recipe.id) %}selected{% endif %}>{{ stored.recipe.name }} · revision {{ stored.revision }}</option>{% endfor %}</select></label>
+<label>Optional locked recipe<select name="lock_{{ suffix }}"><option value="">Let planner choose</option>{% for stored in options.recipes %}<option value="{{ stored.recipe.id }}" {% if value('lock_' ~ suffix) == stored.recipe.id %}selected{% endif %}>{{ stored.recipe.name }} · revision {{ stored.revision }}</option>{% endfor %}</select></label></fieldset>
+{% endfor %}</details>{% endfor %}
+<h3>Explicit packages at this store</h3>
+<p>Choose one package per ingredient you may need to purchase. Omitted choices remain unresolved for positive shortfalls; pantry-covered ingredients need no package or quote. No cheapest-package substitution is made.</p>
+{% for identity, products in packages.items() %}<label>{{ identities[identity].name }} · {{ identities[identity].preparation_state }} · ID {{ identity }}
+<select name="product_{{ identity }}"><option value="">No package selected</option>{% for product in products %}<option value="{{ product.id }}" {% if value('product_' ~ identity) == product.id %}selected{% endif %}>{{ product.name }} · {{ basis(product.contents) }} · {{ product.id }}</option>{% endfor %}</select></label>{% else %}<p>No packages registered at this store. <a href="/catalog/stores/{{ options.store_id }}">Record reviewed packages and prices</a> for positive shortfalls, or rely only on fully mapped pantry coverage. Missing packages do not prevent a plan that needs no purchases.</p>{% endfor %}
+<label><input type="checkbox" name="confirmed" value="yes" required>I reviewed these requested meals, package choices, price policy and explicitly selected hard constraints.</label>
+<button type="submit" {% if not options.recipes %}disabled{% endif %}>Preview proposal</button></form>
+<p>This preview saves no plan and reserves or consumes no inventory.</p>{% endif %}{% endblock %}

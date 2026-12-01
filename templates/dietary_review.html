@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block content %}<h2>{{ current.recipe.recipe.name }} — ingredient coverage review</h2>
+<p>Recipe revision {{ current.recipe.revision }}. Review all listed ingredients and any unresolved components. This declaration concerns the entered ingredient model; it does not verify product labels, contaminants, or unlisted ingredients.</p>
+<ul>{% for item in current.catalog.values() %}<li>{{ item.name }} · {{ item.preparation_state }} · ID {{ item.ingredient_id }}</li>{% endfor %}</ul>
+<p><a href="/recipes/{{ current.recipe.recipe.id }}">Read the full recipe and instructions</a></p>
+{% if current.latest %}<h3>Your latest saved review</h3><p>Review {{ current.latest.revision }} for recipe revision {{ current.latest.review.recipe_revision }} · {{ current.latest.reviewed_at }} · {{ 'Reviewed complete' if current.latest.review.reviewed_complete else 'Unresolved' }}.</p>
+<p>{{ current.latest.review.review_note }}</p><ul>{% for item in current.latest.review.ingredients %}<li>Reviewed: {{ item.name }} · {{ item.preparation_state }} · {{ item.ingredient_id }}</li>{% endfor %}{% for note in current.latest.review.unresolved_notes %}<li>{{ note }}</li>{% endfor %}{% for id in current.latest.review.unresolved_ids %}<li>Unresolved ID: {{ id }}</li>{% endfor %}</ul>
+<p>A previous review is not automatically accepted for changed recipes or descriptions.</p>{% else %}<p>No review has been saved for your local owner.</p>{% endif %}
+<form method="post"><input type="hidden" name="form_token" value="{{ form_token }}"><input type="hidden" name="review_scope" value="{{ review_scope }}">
+<label>Coverage declaration<select name="coverage" required><option value="">Choose explicitly</option><option value="complete">Reviewed complete for listed ingredient model</option><option value="unresolved">Unresolved components remain</option></select></label>
+<label>Review note<textarea name="review_note" required></textarea></label>
+<label>Unresolved component notes (one per line)<textarea name="unresolved_notes"></textarea></label>
+<label>Unresolved component IDs, if known (one per line)<textarea name="unresolved_ids"></textarea></label>
+<p>Complete declarations require no unresolved entries. Unresolved declarations require at least one component note or ID.</p>
+<label><input type="checkbox" name="confirmed" value="yes" required>I reviewed this recipe version and these ingredient descriptions.</label><button type="submit">Append my ingredient review</button></form>
+<p><a href="/recipes/{{ current.recipe.recipe.id }}/dietary">Assess against an explicit profile</a></p>{% endblock %}

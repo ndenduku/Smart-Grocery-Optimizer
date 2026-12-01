@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Reviewed nutrition sources</h2>
+<p>Record source values for an explicit quantity and preparation. Blank nutrients remain unknown. Saving evidence does not select it for calculations.</p>
+<ul>{% for item in ingredients %}<li><a href="/nutrition/ingredients/{{ item.id }}">{{ item.name }} · {{ item.preparation_state }}</a></li>{% else %}<li>Create a canonical ingredient through Ingredient review first.</li>{% endfor %}</ul>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+{% if ingredient %}
+<h3>{{ ingredient.name }} · {{ ingredient.preparation_state }}</h3>
+<p>Source selection: {{ selection.state }} · review revision {{ selection.revision }}.</p>
+<h3>Append source observation</h3>
+<form method="post" action="/nutrition/ingredients/{{ ingredient.id }}/observations">
+<input type="hidden" name="form_token" value="{{ form_token }}">
+<label>Basis amount<input name="amount" value="{{ values.get('amount', '') }}" required></label>
+<label>Unit<select name="unit">{% for unit in units %}<option {% if values.get('unit') == unit %}selected{% endif %}>{{ unit }}</option>{% endfor %}</select></label>
+<label>Exact preparation state<input name="preparation_state" value="{{ values.get('preparation_state', ingredient.preparation_state) }}" required></label>
+{% for field, unit in fields.items() %}<label>{{ field }} ({{ unit }}) · blank = unknown<input name="{{ field }}" value="{{ values.get(field, '') }}" inputmode="decimal"></label>{% endfor %}
+{% for field, label in [('source','Source name'), ('source_reference','Source reference'), ('source_version','Source version (optional)'), ('mapping_note','Ingredient and basis review note'), ('observed_at','Source observation timestamp with offset')] %}
+<label>{{ label }}<input name="{{ field }}" value="{{ values.get(field, now.isoformat() if field == 'observed_at' else '') }}" {% if field != 'source_version' %}required{% endif %}></label>{% endfor %}
+<label><input type="checkbox" name="confirmed" value="yes" required>I reviewed the ingredient, preparation and source basis.</label>
+<button type="submit">Append observation</button>
+</form>
+<h3>Evidence history</h3>
+{% for record in history %}<article>
+<p>ID: {{ record.observation.id }} · {{ record.observation.source }} · {{ record.observation.source_reference }} · version {{ record.observation.source_version or 'not supplied' }}</p>
+<p>Basis: {{ basis_text(record.observation.basis) }} · {{ record.observation.preparation_state }}. {{ record.observation.mapping_note }}</p>
+<ul>{% for field, unit in fields.items() %}<li>{{ field }}: {{ getattr(record.observation.nutrients, field) if getattr(record.observation.nutrients, field) is not none else 'Unknown' }} {{ unit }}</li>{% endfor %}</ul>
+<p>Observed {{ record.observation.observed_at }} · recorded {{ record.observation.recorded_at }} · stored {{ record.stored_at }}</p>
+</article>{% else %}<p>No observations recorded.</p>{% endfor %}
+{% if history %}
+<h3>Review and select a source</h3>
+<form method="post" action="/nutrition/ingredients/{{ ingredient.id }}/review">
+<input type="hidden" name="review_token" value="{{ review_token }}">
+<input type="hidden" name="review_scope" value="{{ review_scope }}">
+<label>Observation<select name="observation_id" required><option value="">Choose explicitly</option>{% for record in history %}<option value="{{ record.observation.id }}">{{ record.observation.id }} · {{ record.observation.source }}</option>{% endfor %}</select></label>
+<label>Selection review note<input name="review_note" required></label>
+<label><input type="checkbox" name="confirmed" value="yes" required>I accept this source for this ingredient and preparation.</label>
+<button type="submit">Accept source selection</button>
+</form>{% endif %}
+{% endif %}
+{% endblock %}

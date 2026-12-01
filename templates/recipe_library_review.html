@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Review {{ source.name.en }} · Smart Grocery Optimizer{% endblock %}
+{% block content %}
+<h2>{{ source.name.en }}</h2>
+<p>{{ source.summary.en }}</p>
+<p>{{ bundle.attribution }} · version {{ bundle.version }} · source ID {{ source.slug }} · <a href="{{ bundle.landingPage }}">Dataset</a> · <a href="{{ bundle.licenseUrl }}">{{ bundle.license }}</a>. Photos omitted.</p>
+<h3>Source dietary information</h3>
+<p>Publisher labels (unverified): {{ source.diets|join(', ') if source.diets else 'none supplied' }}. Prep {{ source.prepMinutes }} min + cooking {{ source.cookMinutes }} min · {{ source.difficulty }}.</p>
+<p>{{ 'Editorial source-ingredient screening: ' if screen.method == 'editorial' else 'Exact ingredient-rule assessment: ' if screen.reviewed else '' }}{{ screen.note }}</p>
+<details><summary>Dietary screening details — {{ 'listed source ingredients only' if screen.reviewed else 'review needed' }}</summary>
+<ul>{% for rule,label in diet_rules.items() %}<li>{{ label }}: <strong>{{ 'matches listed-ingredient checks' if screen.states[rule] == 'matches' else 'excluded by listed ingredients' if screen.states[rule] == 'excluded' else 'needs review' }}</strong></li>{% endfor %}</ul>
+<p>These checks include listed optional ingredients and garnishes. They are not product-label or cross-contact certification, and do not automatically apply to local adaptations or planner profiles. Tree-nut screening does not cover coconut. Review actual packaged ingredients and every recipe change.</p></details>
+<h3>Original source nutrition</h3>
+<p>Per original source serving: <strong>{{ source.nutritionPerServing.calories }} kcal · {{ source.nutritionPerServing.protein }} g protein · {{ source.nutritionPerServing.carbs }} g carbohydrate · {{ source.nutritionPerServing.fat }} g fat</strong>. Base yield: {{ source.baseServings }} servings. Fiber: unknown.</p>
+<p class="notice">These are publisher-calculated estimates for the original recipe. They are not nutrition totals for your reviewed adaptation and are not imported into ingredient-derived nutrition or planner constraints. Ingredient/quantity edits can change nutrition.</p>
+<h3>Original instructions</h3><ol>{% for step in source.steps %}<li>{{ step.text.en }}</li>{% endfor %}</ol>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<h3>{{ 'Confirm the reviewed adaptation' if preview else 'Review every ingredient line' }}</h3>
+<p>The original instructions and {{ source.baseServings }}-serving base yield are retained. Imported ingredient amounts use the app’s proportional scaling, replacing the source’s damped/fixed rules. Review this adaptation explicitly; edit instructions after import if your changes require it.</p>
+<p>Choose each canonical ingredient and preparation state. Review exact usable amounts in supported units. Unsupported source units stay blank; no teaspoon, clove, piece, density or edible-weight conversion is guessed. Explain each mapping and amount/unit choice. No lines may be omitted.</p>
+{% if not ingredients %}<p class="notice">First <a href="/ingredients#create-ingredient">create the required canonical ingredients</a>, then return here. This page does not create ingredient identities.</p>{% endif %}
+<form method="post" class="recipe-fields">
+<input type="hidden" name="form_token" value="{{ form_token }}"><input type="hidden" name="action" value="{{ 'save' if preview else 'preview' }}">
+{% if preview %}<input type="hidden" name="name" value="{{ values.name }}"><p>Local name: <strong>{{ values.name }}</strong> · Private recipe · {{ source.baseServings }} base servings</p>
+{% else %}<label>Local recipe name<input name="name" value="{{ values.name }}" maxlength="200" required></label>{% endif %}
+{% for original in source.ingredients %}{% set line = values.lines[loop.index0] %}
+<fieldset class="recipe-line"><legend>Source line {{ loop.index }}: {{ original.name.en }}</legend>
+<p>Original: {{ original.quantity if original.quantity is not none else 'Unknown' }} {{ original.unit }} · {{ original.scaling }} scaling{% if original.note %} · {{ original.note.en }}{% endif %}. Source ID: {{ original.id }}.</p>
+{% if preview %}
+{% for key in ('ingredient_id', 'amount', 'unit', 'review_note') %}<input type="hidden" name="{{ key }}" value="{{ line[key] }}">{% endfor %}
+<p>Reviewed: {{ line.amount }} {{ line.unit }} · {% for ingredient in ingredients if ingredient.id == line.ingredient_id %}{{ ingredient.name }} · {{ ingredient.preparation_state }}{% endfor %}<br>{{ line.review_note }}</p>
+{% else %}
+<label>Canonical ingredient and preparation<select name="ingredient_id" required><option value="">Choose explicitly</option>{% for ingredient in ingredients %}<option value="{{ ingredient.id }}" {% if ingredient.id == line.ingredient_id %}selected{% endif %}>{{ ingredient.name }} · {{ ingredient.preparation_state }} · {{ ingredient.id[:8] }}</option>{% endfor %}</select></label>
+<label>Reviewed amount<input name="amount" value="{{ line.amount }}" inputmode="decimal" maxlength="26" required></label>
+<label>Unit<select name="unit" required><option value="">Choose a supported unit</option>{% for unit in units %}<option value="{{ unit }}" {% if unit == line.unit %}selected{% endif %}>{{ unit }}</option>{% endfor %}</select></label>
+<label>Identity and quantity review note<input name="review_note" value="{{ line.review_note }}" maxlength="1000" required></label>
+{% endif %}</fieldset>{% endfor %}
+{% if preview %}<label class="confirmation"><input type="checkbox" name="confirmed" value="yes" required> I reviewed every ingredient, preparation state and amount. I accept proportional scaling for this adaptation and understand that source macros are not its verified nutrition.</label><div><button type="submit">Confirm and import private recipe</button></div><p><a href="/recipe-library/{{ source.slug }}">Start a new review</a> to change mappings; this discards the current unsaved review.</p>
+{% else %}<div><button type="submit" {% if not ingredients %}disabled{% endif %}>Preview reviewed recipe</button></div>{% endif %}
+</form>
+<p><a href="/recipe-library">Back to searchable library</a> · <a href="/recipes">Your recipes</a></p>
+{% endblock %}

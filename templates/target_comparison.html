@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}<h2>{{ stored.plan.name }} — target comparison</h2>
+<p>Bounds and totals apply to all scheduled food at saved serving quantities. Unscheduled meals are excluded. Results do not establish complete intake or dietary adequacy.</p>
+<form method="get"><label>Target set<select name="target_set_id" required><option value="">Choose explicitly</option>{% for item in sets %}<option value="{{ item.targets.id }}" {% if selected == item.targets.id %}selected{% endif %}>{{ item.targets.name }} · {{ item.targets.period }} · revision {{ item.revision }}</option>{% endfor %}</select></label><button type="submit">Compare planned food</button></form>
+<p><a href="/nutrition-targets/new">Create target set</a> · <a href="/nutrition-targets">Manage target sets</a></p>
+{% if result %}<p>Plan revision {{ result.comparison.plan_revision }} · {{ result.target_set.targets.name }} ({{ result.target_set.targets.period }}) · target revision {{ result.target_set.revision }} · evidence as of {{ result.as_of }}.</p>
+<p>Target set ID: {{ result.target_set.targets.id }}. Targets last updated {{ result.target_set.updated_at }}.</p>
+{% if result.comparison.unplanned_days %}<p>No meals scheduled on: {% for day in result.comparison.unplanned_days %}{{ days[day] }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
+{% if result.comparison.weekly %}<h3>All scheduled food for this week</h3>{% with scope_result=result.comparison.weekly %}{% include "target_comparison_table.html" %}{% endwith %}
+{% else %}{% for day in result.comparison.days %}<h3>{{ days[day.day] }}</h3>{% with scope_result=day.comparison %}{% include "target_comparison_table.html" %}{% endwith %}{% endfor %}{% endif %}
+<p><a href="/meal-plans/{{ stored.plan.id }}/nutrition">See meal nutrition, sources, and accepted recipe revisions</a></p>
+{% else %}<p>No targets selected. Choose a set to calculate a comparison.</p>{% endif %}
+<p><a href="/meal-plans/{{ stored.plan.id }}">Back to plan</a></p>{% endblock %}

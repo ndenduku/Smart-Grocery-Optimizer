@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ 'Edit' if stored else 'Create' }} weekly plan</h2>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<p>Choose a Monday and assign up to one recipe to each day and meal slot. Saving accepts the recipe versions shown on this form.</p>
+{% if not recipes %}<p><a href="/recipes/new">Create a recipe</a> before saving a plan.</p>{% endif %}
+<form class="recipe-fields" method="post" action="{{ '/meal-plans/' ~ stored.plan.id ~ '/edit' if stored else '/meal-plans' }}" data-meal-plan-form>
+    <input type="hidden" name="form_token" value="{{ form_token }}">
+    <div class="fields">
+        <label for="plan-name">Plan name</label><input id="plan-name" name="name" value="{{ values.name }}" required>
+        <label for="week-start">Week starting Monday</label><input id="week-start" name="week_start" type="date" value="{{ values.week_start }}" required>
+    </div>
+    <div data-meal-entries>
+    {% for entry in values.entries %}
+    <fieldset class="recipe-line" data-meal-row>
+        <legend>Meal {{ loop.index }}</legend>
+        <label>Day<select name="day" required>{% for day in days %}<option value="{{ loop.index0 }}" {% if entry.day == loop.index0|string %}selected{% endif %}>{{ day }}</option>{% endfor %}</select></label>
+        <label>Meal<select name="slot" required>{% for slot in slots %}<option value="{{ slot }}" {% if entry.slot == slot %}selected{% endif %}>{{ slot|title }}</option>{% endfor %}</select></label>
+        <label>Recipe<select name="recipe_id" required>
+            <option value="">{{ 'Recipe unavailable; choose a replacement' if entry.recipe_id and entry.recipe_id not in recipe_ids else 'Select a recipe' }}</option>
+            {% for recipe in recipes %}<option value="{{ recipe.recipe.id }}" {% if entry.recipe_id == recipe.recipe.id %}selected{% endif %}>{{ recipe.recipe.name }}</option>{% endfor %}
+        </select></label>
+        <label>Servings<input name="servings" value="{{ entry.servings }}" maxlength="39" required></label>
+        <button type="button" data-remove-meal>Remove meal</button>
+    </fieldset>
+    {% endfor %}
+    </div>
+    <p><button type="button" data-add-meal>Add meal</button></p>
+    <div><button type="submit" {% if not recipes %}disabled{% endif %}>Save weekly plan</button> <a href="{{ '/meal-plans/' ~ stored.plan.id if stored else '/meal-plans' }}">Cancel</a></div>
+</form>
+<script src="{{ url_for('static', path='/meal_plan_form.js') }}" defer></script>
+{% endblock %}

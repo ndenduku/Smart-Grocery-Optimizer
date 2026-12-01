@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ snapshot.review.stored.plan.name }} — plan nutrition</h2>
+<p>Week starting Monday {{ snapshot.review.stored.plan.week_start }} · plan revision {{ snapshot.review.stored.revision }} · evidence as of {{ as_of }}.</p>
+<p>Totals cover scheduled food at the saved serving quantities. Unscheduled meals are excluded; these totals do not describe complete daily intake or dietary adequacy. Unknown nutrients remain unknown. No pantry stock is subtracted or changed.</p>
+<h3>All planned meals</h3>
+{% with summary=snapshot.summary, ingredients=snapshot.ingredients %}{% include "nutrition_summary.html" %}{% endwith %}
+{% if snapshot.unplanned_days %}<p>No meals scheduled on: {% for day in snapshot.unplanned_days %}{{ days[day] }}{% if not loop.last %}, {% endif %}{% endfor %}. No intake totals are assigned to those days.</p>{% endif %}
+{% for day in snapshot.days %}
+<h3>{{ days[day.day] }} — scheduled food</h3>
+{% with summary=day.summary, ingredients=snapshot.ingredients %}{% include "nutrition_summary.html" %}{% endwith %}
+{% for meal in day.meals %}
+<h4>{{ meal.entry.slot|title }}: {{ meal.snapshot.stored_recipe.recipe.name }} · {{ meal.entry.servings }} servings</h4>
+<p>Accepted recipe revision {{ meal.entry.recipe_revision }}.</p>
+{% with summary=meal.snapshot.nutrition.summary, ingredients=snapshot.ingredients %}{% include "nutrition_summary.html" %}{% endwith %}
+<details><summary>Ingredient coverage and reviewed sources</summary>
+{% for line in meal.snapshot.nutrition.summary.contributions %}
+<p>{{ snapshot.ingredients[line.ingredient_id].name }} · {{ line.state }} · selection {{ meal.snapshot.selections[line.ingredient_id].state }}.
+{% if line.observation %}{{ line.observation.source }} · {{ line.observation.source_reference }} · version {{ line.observation.source_version or 'not supplied' }} · basis {{ basis_text(line.observation.basis) }} · {{ line.observation.preparation_state }}. Observed {{ line.observation.observed_at }}, recorded {{ line.observation.recorded_at }}, stored {{ meal.snapshot.selections[line.ingredient_id].record.stored_at }}. Review: {{ meal.snapshot.selections[line.ingredient_id].review_note }} ({{ meal.snapshot.selections[line.ingredient_id].reviewed_at }}).{% endif %}
+<a href="/nutrition/ingredients/{{ line.ingredient_id }}">Review evidence</a></p>
+{% endfor %}</details>
+{% endfor %}
+{% endfor %}
+<p><a href="/meal-plans/{{ snapshot.review.stored.plan.id }}">Back to plan</a></p>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ review.stored.plan.name }}</h2>
+<p>Week starting Monday {{ review.stored.plan.week_start }}</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+{% if review.needs_review %}<p class="notice" role="status">A recipe changed or is unavailable. <a href="/meal-plans/{{ review.stored.plan.id }}/edit">Edit and review the plan</a> before recalculating groceries. Review changed recipes or choose a replacement for unavailable meals, then save the plan explicitly.</p>{% endif %}
+<p><a href="/meal-plans/{{ review.stored.plan.id }}/edit">Edit and review plan</a> · <a href="/meal-plans/{{ review.stored.plan.id }}/delete">Delete plan</a></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scheduled meals table"><table>
+    <thead><tr><th>Day</th><th>Meal</th><th>Recipe</th><th>Servings</th><th>Review</th></tr></thead>
+    <tbody>{% for item in review.entries %}<tr>
+        <td>{{ days[item.entry.day] }}</td><td>{{ item.entry.slot|title }}</td>
+        <td>{% if item.current_recipe %}<a href="/recipes/{{ item.current_recipe.recipe.id }}">{{ item.current_recipe.recipe.name }}</a>{% else %}Recipe unavailable{% endif %}</td>
+        <td>{{ item.entry.servings }}</td><td>{% if item.needs_review %}Needs review — {{ 'Recipe changed' if item.current_recipe else 'Recipe unavailable' }} · <a href="/meal-plans/{{ review.stored.plan.id }}/edit">Review this plan entry</a>{% else %}Accepted{% endif %}</td>
+    </tr>{% endfor %}</tbody>
+</table></div>
+{% if not review.needs_review %}<p><a class="button" href="/meal-plans/{{ review.stored.plan.id }}/groceries">Preview plan groceries</a></p>{% endif %}
+{% if not review.needs_review %}<p><a href="/meal-plans/{{ review.stored.plan.id }}/grocery-list">Open printable grocery checklist</a></p>{% endif %}
+{% if not review.needs_review %}<p><a href="/shopping?plan_id={{ review.stored.plan.id|urlencode }}">Estimate plan packages at a store</a></p>{% endif %}
+{% if not review.needs_review %}<p><a href="/meal-plans/{{ review.stored.plan.id }}/nutrition">Preview plan nutrition</a></p>{% endif %}
+{% if not review.needs_review %}<p><a href="/meal-plans/{{ review.stored.plan.id }}/targets">Compare user-entered nutrition targets</a></p>{% endif %}
+{% if not review.needs_review %}<p><a href="/meal-plans/{{ review.stored.plan.id }}/dietary">Assess an ingredient profile for planned meals</a></p>{% endif %}
+<p>Plans do not reserve or consume pantry stock. Grocery results are recalculated from current reviewed inventory.</p>
+{% if preview %}{% include "grocery_results.html" %}{% endif %}
+<p><a href="/meal-plans">Back to weekly plans</a></p>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Delete {{ stored.plan.name }}?</h2>
+<p>This removes the plan and its meal selections. Recipes and pantry stock stay unchanged.</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form class="fields" method="post" action="/meal-plans/{{ stored.plan.id }}/delete">
+    <input type="hidden" name="form_token" value="{{ form_token }}">
+    <label class="confirmation"><input type="checkbox" name="confirmed" value="yes" required> Delete this weekly plan.</label>
+    <div><button class="danger" type="submit">Delete plan</button> <a href="/meal-plans/{{ stored.plan.id }}">Cancel</a></div>
+</form>
+{% endblock %}

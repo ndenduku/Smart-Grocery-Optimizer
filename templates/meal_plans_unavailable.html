@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Meal plans need setup</h2>
+<p role="status">An approved database upgrade and a configured local recipe profile are needed to save weekly meal plans.</p>
+<p>No upgrade or profile creation has run automatically. Your existing pantry remains available.</p>
+{% include "setup_link.html" %}
+<p><a class="button" href="/pantry">Return to pantry</a></p>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block content %}<h2>Review and save this meal proposal</h2>
+<p>Week starting {{ run.result.request.week_start }} · {{ run.snapshot.store.name }} · current purchase estimate {{ usd(run.result.total.amount_cents) }} · budget {{ usd(run.result.request.budget.amount_cents) }}.</p>
+<p>The proposal remains available until {{ proposal.expires_at }} while this app process is running. Its evidence has been checked again; saving checks it once more and rejects changes instead of selecting different meals.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Proposed meals confirmation table"><table><thead><tr><th>Day/meal</th><th>Recipe</th><th>Servings</th><th>Recipe revision</th><th>Proposal choice</th></tr></thead><tbody>
+{% for item in run.result.selections %}<tr><td>{{ days[item.day] }} {{ item.slot }}</td><td>{{ recipes[item.recipe.recipe_id].name }}</td><td>{{ item.servings }}</td><td>{{ item.recipe.revision }}</td><td>{{ 'Locked during generation' if item.locked else 'Chosen by planner' }}</td></tr>{% endfor %}</tbody></table></div>
+{% if run.snapshot.targets %}<p>Entered hard bounds: {{ run.snapshot.targets.value.name }} · {{ run.snapshot.targets.value.period }} · revision {{ run.snapshot.targets.revision }}.</p>{% endif %}
+{% if run.snapshot.profile %}<p>Ingredient profile: {{ run.snapshot.profile.value.name }} · revision {{ run.snapshot.profile.revision }}.</p>{% endif %}
+<p>This creates a new ordinary saved plan with exactly these meal entries, servings and accepted recipe revisions. It does not reserve or consume pantry stock. Store prices, planner locks, target/profile bindings and this evidence snapshot are not frozen into the saved plan; later edits and previews use the existing manual plan workflow.</p>
+<details><summary>Reviewed evidence</summary><p>Cutoff {{ run.result.request.as_of }} · algorithm {{ run.result.request.algorithm_version }} · fingerprint <code>{{ run.result.input_fingerprint }}</code>.</p></details>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form method="post"><input type="hidden" name="form_token" value="{{ form_token }}">
+<label>New plan name<input name="name" value="{{ name }}" required></label>
+<label><input type="checkbox" name="confirmed" value="yes" required>I reviewed and want to save exactly these accepted meals as a new plan.</label>
+<button type="submit">Confirm and save new plan</button></form>
+<p><a href="/planner">Cancel and build a new proposal</a></p>{% endblock %}

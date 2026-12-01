@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Weekly meal plans</h2>
+<p>Save recipes and servings by day and meal. Pantry stock is neither reserved nor consumed.</p>
+<p><a class="button" href="/meal-plans/new">Create weekly plan</a></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Weekly plans table"><table>
+    <thead><tr><th>Plan</th><th>Week starting Monday</th><th>Meals</th></tr></thead>
+    <tbody>{% for stored in plans %}<tr>
+        <td><a href="/meal-plans/{{ stored.plan.id }}">{{ stored.plan.name }}</a></td>
+        <td>{{ stored.plan.week_start }}</td><td>{{ stored.plan.entries|length }}</td>
+    </tr>{% else %}<tr><td colspan="3">No saved plans yet. <a href="/recipes">Add or choose recipes</a>, then <a href="/meal-plans/new">create a weekly plan manually</a> or <a href="/planner">build a planner proposal</a>. Grocery checklists become available after you save a plan.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}

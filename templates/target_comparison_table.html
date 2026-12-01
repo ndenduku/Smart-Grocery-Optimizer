@@ -1,0 +1,8 @@
+{# scope_result is one explicit daily or weekly comparison, never an intake claim. #}
+<div class="table-wrap" tabindex="0" role="region" aria-label="Nutrition target comparison table"><table><thead><tr><th>Nutrient</th><th>Minimum</th><th>Maximum</th><th>Known subtotal</th><th>Total for scheduled food</th><th>Result</th><th>Deficit</th><th>Excess</th><th>Missing coverage</th></tr></thead><tbody>
+{% for row in scope_result.nutrients %}<tr><th>{{ row.nutrient }} ({{ row.unit }})</th>
+<td>{{ row.lower if row.lower is not none else '—' }}</td><td>{{ row.upper if row.upper is not none else '—' }}</td>
+<td>{{ row.known_subtotal if row.known_subtotal is not none else 'Not assigned' }}</td><td>{{ row.total if row.total is not none else 'Unknown' if scope_result.has_scheduled_food else 'Not assigned' }}</td>
+<td>{{ row.status|replace('_', ' ')|capitalize }}</td><td>{{ row.deficit if row.deficit is not none else '—' }}</td><td>{{ row.excess if row.excess is not none else '—' }}</td>
+<td>{% for identity in row.missing_ingredient_ids %}<a href="/nutrition/ingredients/{{ identity }}">{{ result.nutrition.ingredients[identity].name }}</a> {% endfor %}</td></tr>{% endfor %}
+</tbody></table></div>

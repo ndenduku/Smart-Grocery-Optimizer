@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Observed Walmart prices · Smart Grocery Optimizer{% endblock %}
+{% block content %}
+<h2>Observed Walmart prices</h2>
+<p><strong>{{ store.location }}</strong></p>
+<p class="notice">Mountain View, California prices — not West Lafayette prices, live checkout totals or confirmed inventory. Open Prices contains partial crowdsourced observations; amounts may be old or incorrect.</p>
+<p>Data: <a href="https://prices.openfoodfacts.org">Open Prices / Open Food Facts</a> · <a href="https://openfoodfacts.github.io/open-prices/guides/data/">ODbL attribution and data license</a>. No Walmart login, paid API or background refresh is used.</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form method="post"><input type="hidden" name="action" value="refresh"><input type="hidden" name="form_token" value="{{ refresh_token }}"><button type="submit">Fetch observed prices</button></form>
+<p>Up to 20 latest non-discounted USD observations per request. Results are cached in memory for 15 minutes; repeated fetches during that period reuse the cache. Saving never fetches data. Refresh after cache expiry or an app restart.</p>
+{% if not registered %}
+<h3>Set up this store’s local catalog</h3>
+<p>To import, explicitly create the Mountain View store, then add reviewed packages there. Existing store catalogs are kept separate.</p>
+<form method="post"><input type="hidden" name="action" value="setup"><input type="hidden" name="form_token" value="{{ setup_token }}"><button type="submit">Create Mountain View catalog</button></form>
+{% else %}<p><a href="/catalog/stores/{{ store.id }}">Add or review Mountain View packages</a>. Match each observation’s barcode and exact usable contents to a package before importing.</p>{% endif %}
+{% if review %}
+<section aria-labelledby="price-review-heading"><h3 id="price-review-heading">Confirm this package match</h3>
+<p>Source: {{ review.name }} · barcode <strong>{{ review.barcode }}</strong> · source package label: {{ review.package_label }}.</p>
+<p>Local package: <strong>{{ product.name }}</strong> · {% set unit = units[product.contents.dimension] %}{{ product.contents.amount_in(unit) }} {{ unit }} usable contents.</p>
+<p>{{ usd(review.cents) }} · observed {{ review.observed_date }} · <a href="{{ review.reference }}">Source record</a> · proof {{ review.proof_id }}.</p>
+<p>Check the source evidence. The app cannot establish that names, barcodes or package sizes match. Reject per-weight, member, multi-buy, promotional or tax-inclusive amounts that are not regular pre-tax whole-package prices.</p>
+<p>Imported as <strong>estimated</strong>. Source dates have day precision; the app uses 00:00 UTC on that day for conservative freshness checks. Importing does not make an old observation current.</p>
+<form method="post" class="fields"><input type="hidden" name="action" value="save"><input type="hidden" name="form_token" value="{{ save_token }}"><input type="hidden" name="observation_id" value="{{ review.identity }}"><input type="hidden" name="product_id" value="{{ product.id }}">
+<label class="confirmation"><input type="checkbox" name="confirmed" value="yes" required> I reviewed the barcode and exact package contents and confirmed a regular whole-package price before tax for this Mountain View store.</label>
+<div><button type="submit">Confirm and import observation</button></div></form></section>
+{% endif %}
+{% if rows is not none %}
+<h3>Fetched observations</h3><p>{{ rows|length }} eligible observation(s); {{ excluded }} unsupported or invalid record(s) excluded. This is one bounded page, not the complete store catalog.</p>
+{% for row in rows %}<section class="source-observation"><h4>{{ row.name }}</h4>
+<p>{{ usd(row.cents) }} · observed {{ row.observed_date }} · barcode {{ row.barcode }} · {{ row.package_label }} · <a href="{{ row.reference }}">Source record</a></p>
+{% if products %}<form method="post" class="filters"><input type="hidden" name="action" value="review"><input type="hidden" name="form_token" value="{{ review_token }}"><input type="hidden" name="observation_id" value="{{ row.identity }}">
+<label>Match a reviewed package for {{ row.name }}<select name="product_id" required><option value="">Choose explicitly</option>{% for product in products %}<option value="{{ product.id }}">{{ product.name }}</option>{% endfor %}</select></label><button type="submit">Review match</button></form>{% endif %}</section>
+{% else %}<p>No eligible observations returned. Use manual catalog entry or CSV prices; no zero-price defaults were created.</p>{% endfor %}
+{% else %}<p>No current cached observations. Fetch when you want to inspect this source.</p>{% endif %}
+<p><a href="/catalog">Back to store catalog</a></p>
+{% endblock %}

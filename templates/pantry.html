@@ -2,10 +2,15 @@
 {% block content %}
 <h2>Pantry items</h2>
 <p>Quantity counts the listed unit. Unit price is the price of one such unit.</p>
+{% if reviewed_ids is not none %}
+{% if needs_review_count %}<p class="notice" role="status">{{ needs_review_count }} pantry item(s) need ingredient review. Items marked Needs review are excluded from available stock in grocery calculations, so results remain incomplete until their contents are reviewed. Changing an item's name, quantity or unit clears its previous mapping.</p>{% endif %}
+<p>Grocery review records a separate ingredient and total contents for each holding. A Reviewed label confirms that mapping exists; it does not guarantee that its dimensions match every recipe.</p>
+{% else %}<p>For pantry-aware grocery calculations, <a href="/guide#setup">set up ingredient review</a>. This pantry page does not upgrade the database.</p>{% endif %}
 <p><a class="button" href="/pantry/new">Add pantry item</a></p>
-<div class="table-wrap">
+<p><a href="/categories">Manage pantry categories</a></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Pantry inventory table">
 <table>
-    <thead><tr><th>Name</th><th>Category</th><th>Quantity</th><th>Unit</th><th>Unit price</th><th>Estimated value</th><th>Actions</th></tr></thead>
+    <thead><tr><th>Name</th><th>Category</th><th>Quantity</th><th>Unit</th><th>Unit price</th><th>Estimated value</th>{% if reviewed_ids is not none %}<th>Grocery review</th>{% endif %}<th>Actions</th></tr></thead>
     <tbody>
     {% for item in items %}
     <tr>
@@ -13,6 +18,7 @@
         <td>{{ item.quantity }}</td><td>{{ item.unit }}</td>
         <td>{{ item.unit_price_cents | money }}</td>
         <td>{{ (item.quantity * item.unit_price_cents) | money }}</td>
+        {% if reviewed_ids is not none %}<td><strong>{{ 'Reviewed' if item.id in reviewed_ids else 'Needs review' }}</strong><br><a href="/ingredients/pantry/{{ item.id }}/review">Review contents<span class="visually-hidden"> for {{ item.name }}</span></a></td>{% endif %}
         <td class="actions">
             <a href="/pantry/{{ item.id }}/edit">Edit</a>
             <form method="post" action="/pantry/{{ item.id }}/delete" onsubmit="return confirm('Delete this pantry item?');">
@@ -21,7 +27,7 @@
         </td>
     </tr>
     {% else %}
-    <tr><td colspan="7">No pantry items yet. Add an item to get started.</td></tr>
+    <tr><td colspan="{{ 8 if reviewed_ids is not none else 7 }}">No pantry items yet. <a href="/pantry/new">Add your first pantry item</a>, then review its ingredient contents. You can also <a href="/recipes">start with recipes</a> without stock; their full requirements will be grocery shortfalls.</td></tr>
     {% endfor %}
     </tbody>
 </table>

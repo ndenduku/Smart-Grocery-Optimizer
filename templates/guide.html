@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Getting started · Smart Grocery Optimizer{% endblock %}
+{% block content %}
+<h2>Getting started</h2>
+<p>Build a weekly meal plan from your recipes and reviewed pantry stock, then turn the missing ingredients into a grocery checklist.</p>
+<p>Stores, reviewed package definitions and nutrition sources are entered manually. You can also <a href="/open-prices">fetch dated Open Prices observations</a> for one Mountain View Walmart and review them before importing. Direct retailer price feeds, guaranteed current prices and automatic food-data imports are not connected.</p>
+{# Direct task links stay useful even before a database has been configured. #}
+<section class="task-grid" aria-label="Choose your next task">
+    <a class="task-card" href="/pantry"><span class="task-step">01 · Inventory</span><strong>Use what you have</strong><span>Add pantry items and review their usable contents.</span></a>
+    <a class="task-card" href="/meal-plans"><span class="task-step">02 · Planning</span><strong>Organize your week</strong><span>Choose recipes and servings for your meals.</span></a>
+    <a class="task-card" href="/groceries"><span class="task-step">03 · Shopping</span><strong>See what’s missing</strong><span>Preview ingredient needs, or open a saved plan’s checklist.</span></a>
+</section>
+<ol class="workflow-steps">
+    <li><h3>Review what you already have</h3><p><a href="/pantry">Open your pantry</a> or <a href="/pantry/new">add an item</a>. Then use <a href="/ingredients">Ingredient review</a> to confirm each item's ingredient and total contents. Items without a reviewed mapping remain unresolved.</p></li>
+    <li><h3>Add recipes and servings</h3><p><a href="/recipes">Manage recipes</a> with explicit ingredients and serving yields. Ingredient measurements must be compatible; the app does not guess conversions between weight, volume and package labels.</p></li>
+    <li><h3>Choose your meals</h3><p><a href="/meal-plans/new">Create a weekly plan manually</a>, or use the <a href="/planner">Planner</a> after recording a store, packages and usable prices in the <a href="/catalog">Store catalog</a>.</p><p>The planner chooses meals one step at a time. It checks your selected hard constraints, but does not guarantee the cheapest plan and can stop incomplete even when another combination might work. Review a complete proposal and explicitly confirm saving it.</p></li>
+    <li><h3>Build your grocery checklist</h3><p>Open a <a href="/meal-plans">saved meal plan</a> and choose <strong>Open printable grocery checklist</strong>. It combines ingredient needs and subtracts reviewed stock once. Unresolved quantities remain marked for review; checkmarks are temporary and are not saved.</p><p>For a quick calculation without saving a plan, use <a href="/groceries">Grocery preview</a>.</p></li>
+    <li><h3>Estimate whole-package costs</h3><p>From your plan or grocery preview, open its package estimate, select a store and choose explicit packages. Ingredient shortfalls and package counts are different. Unknown or stale prices keep the complete estimate unavailable; tax, fees and availability are not included.</p></li>
+</ol>
+<h3>Optional nutrition and ingredient rules</h3>
+<p>Review <a href="/nutrition">nutrition sources</a>, enter your own <a href="/nutrition-targets">nutrition targets</a>, or create an <a href="/dietary-profiles">ingredient profile</a>. Choose these explicitly when planning. Unknown nutrient values stay unknown, and ingredient checks cover reviewed listed ingredients rather than inferred dietary labels.</p>
+<section id="setup" aria-labelledby="setup-heading">
+<h3 id="setup-heading">If a page says it needs setup</h3>
+<p>Opening a feature page does not upgrade your database or create a local owner. These are prerequisites, not a check of your current setup:</p>
+<ul>
+    <li>Ingredient review needs database version 2 or later.</li>
+    <li>Recipes need version 3 and a registered local owner; saved meal plans and checklists need version 4.</li>
+    <li>Store catalog and package estimates need version 5; nutrition sources need version 6.</li>
+    <li>Nutrition targets need version 7; ingredient profiles and the complete planner need version 8.</li>
+</ul>
+<p>Owner-scoped pages require the server setting <code>SMART_GROCERY_OWNER_ID</code> to identify an existing registered local owner. This is a local namespace, not a login account.</p>
+<p>Open <strong>README.md</strong> in the project folder for database setup, migration and owner configuration instructions. Review and approve any personal-database changes separately. This guide does not perform them.</p>
+<h4 id="categories">Pantry category setup</h4>
+<p>A pantry item needs an existing category. An empty database initialized through migrations may have no categories; the app does not seed them automatically. <a href="/categories#create-category">Create a category</a>, then return to add your item. You can also rename categories while preserving existing assignments. Do not replace or reset a database to add categories.</p>
+</section>
+<h3>When something changes</h3>
+<p>Reload grocery results after stock or serving edits. If a recipe changes, edit and review its saved plan before recalculating. Plans and checklists do not reserve, purchase or consume pantry stock.</p>
+<p><a class="button" href="/pantry">Start with your pantry</a> · <a href="/meal-plans">Continue with saved plans</a></p>
+{% endblock %}

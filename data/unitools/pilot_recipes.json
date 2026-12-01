@@ -1,0 +1,766 @@
+{
+  "name": "UniTools World Recipes",
+  "version": "2.0.0",
+  "generatedAt": "2026-09-02",
+  "landingPage": "https://theunitools.com/en/data",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "UniTools — theunitools.com",
+  "source_sha256": "41fdc0572b7272ca557d2df22a0fac1cc1f18146e97ebd2c8258c395daf87d8a",
+  "source_url": "https://theunitools.com/data/unitools-recipes-v1.json",
+  "recipes": [
+    {
+      "slug": "chapati-kenyan",
+      "country": "KE",
+      "name": {
+        "ru": "Кенийская чапати",
+        "en": "Kenyan chapati"
+      },
+      "nativeName": "Chapati",
+      "summary": {
+        "ru": "Слоёная мягкая лепёшка из пшеничного теста, свёрнутого спиралью перед раскаткой.",
+        "en": "A soft layered flatbread of wheat dough coiled into a spiral before rolling."
+      },
+      "category": "bread",
+      "diets": [
+        "vegetarian",
+        "vegan"
+      ],
+      "difficulty": "medium",
+      "baseServings": 8,
+      "prepMinutes": 75,
+      "cookMinutes": 30,
+      "nutritionPerServing": {
+        "calories": 340,
+        "protein": 7,
+        "fat": 16,
+        "carbs": 44
+      },
+      "ingredients": [
+        {
+          "id": "flour",
+          "name": {
+            "ru": "Мука",
+            "en": "Flour"
+          },
+          "quantity": 600,
+          "unit": "g",
+          "scaling": "linear",
+          "note": null
+        },
+        {
+          "id": "water",
+          "name": {
+            "ru": "Вода тёплая",
+            "en": "Warm water"
+          },
+          "quantity": 350,
+          "unit": "ml",
+          "scaling": "linear",
+          "note": null
+        },
+        {
+          "id": "oil",
+          "name": {
+            "ru": "Растительное масло",
+            "en": "Vegetable oil"
+          },
+          "quantity": 150,
+          "unit": "ml",
+          "scaling": "linear",
+          "note": null
+        },
+        {
+          "id": "sugar",
+          "name": {
+            "ru": "Сахар",
+            "en": "Sugar"
+          },
+          "quantity": 1,
+          "unit": "tbsp",
+          "scaling": "damped",
+          "note": null
+        },
+        {
+          "id": "salt",
+          "name": {
+            "ru": "Соль",
+            "en": "Salt"
+          },
+          "quantity": 1.5,
+          "unit": "tsp",
+          "scaling": "damped",
+          "note": null
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "ru": "Смешайте муку с солью и сахаром, влейте тёплую воду и две ложки масла.",
+            "en": "Mix the flour with the salt and sugar, add the warm water and two spoons of oil."
+          },
+          "minutes": 8
+        },
+        {
+          "text": {
+            "ru": "Вымешивайте тесто пятнадцать минут, пока оно не станет гладким и эластичным.",
+            "en": "Knead the dough fifteen minutes, until it is smooth and elastic."
+          },
+          "minutes": 18
+        },
+        {
+          "text": {
+            "ru": "Накройте влажным полотенцем и дайте отдохнуть час при комнатной температуре.",
+            "en": "Cover it with a damp cloth and rest it an hour at room temperature."
+          },
+          "minutes": 62
+        },
+        {
+          "text": {
+            "ru": "Разделите на восемь шаров, раскатайте каждый в тонкий круг и щедро смажьте маслом.",
+            "en": "Divide it into eight balls, roll each into a thin round and brush it generously with oil."
+          },
+          "minutes": 15
+        },
+        {
+          "text": {
+            "ru": "Сверните круг в жгут, закрутите улиткой и придавите ладонью.",
+            "en": "Roll the round into a rope, coil it like a snail and press it flat with your palm."
+          },
+          "minutes": 12
+        },
+        {
+          "text": {
+            "ru": "Дайте улиткам постоять пятнадцать минут и раскатайте каждую в круг заново.",
+            "en": "Rest the coils fifteen minutes and roll each one out into a round again."
+          },
+          "minutes": 20
+        },
+        {
+          "text": {
+            "ru": "Жарьте на сухой сковороде по полторы минуты с каждой стороны, смазывая маслом, до румяных пятен.",
+            "en": "Cook them in a dry pan a minute and a half a side, brushing with oil, to browned spots."
+          },
+          "minutes": 25
+        }
+      ]
+    },
+    {
+      "slug": "arroz-con-coco",
+      "country": "PA",
+      "name": {
+        "ru": "Рис с кокосом",
+        "en": "Coconut rice"
+      },
+      "nativeName": "Arroz con coco",
+      "summary": {
+        "ru": "Рис на кокосовом молоке с карамелизованными шкварками кокоса, тёмный и слегка сладкий.",
+        "en": "Rice cooked in coconut milk with caramelised coconut solids, dark and faintly sweet."
+      },
+      "category": "side",
+      "diets": [
+        "vegetarian",
+        "vegan",
+        "gluten-free"
+      ],
+      "difficulty": "medium",
+      "baseServings": 6,
+      "prepMinutes": 15,
+      "cookMinutes": 45,
+      "nutritionPerServing": {
+        "calories": 520,
+        "protein": 8,
+        "fat": 24,
+        "carbs": 68
+      },
+      "ingredients": [
+        {
+          "id": "rice",
+          "name": {
+            "ru": "Рис длиннозёрный",
+            "en": "Long-grain rice"
+          },
+          "quantity": 500,
+          "unit": "g",
+          "scaling": "linear",
+          "note": null
+        },
+        {
+          "id": "coconutmilk",
+          "name": {
+            "ru": "Кокосовое молоко",
+            "en": "Coconut milk"
+          },
+          "quantity": 800,
+          "unit": "ml",
+          "scaling": "linear",
+          "note": {
+            "ru": "жирное",
+            "en": "full-fat"
+          }
+        },
+        {
+          "id": "water",
+          "name": {
+            "ru": "Вода",
+            "en": "Water"
+          },
+          "quantity": 400,
+          "unit": "ml",
+          "scaling": "linear",
+          "note": null
+        },
+        {
+          "id": "sugar",
+          "name": {
+            "ru": "Сахар",
+            "en": "Sugar"
+          },
+          "quantity": 2,
+          "unit": "tbsp",
+          "scaling": "damped",
+          "note": null
+        },
+        {
+          "id": "raisins",
+          "name": {
+            "ru": "Изюм",
+            "en": "Raisins"
+          },
+          "quantity": 80,
+          "unit": "g",
+          "scaling": "linear",
+          "note": {
+            "ru": "по желанию",
+            "en": "optional"
+          }
+        },
+        {
+          "id": "salt",
+          "name": {
+            "ru": "Соль",
+            "en": "Salt"
+          },
+          "quantity": 1.5,
+          "unit": "tsp",
+          "scaling": "damped",
+          "note": null
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "ru": "Влейте кокосовое молоко в казан и варите на среднем огне, помешивая.",
+            "en": "Pour the coconut milk into a heavy pot and cook it over medium heat, stirring."
+          },
+          "minutes": 10
+        },
+        {
+          "text": {
+            "ru": "Продолжайте варить, пока молоко не разделится на масло и коричневые шкварки.",
+            "en": "Keep cooking until the milk separates into oil and brown solids."
+          },
+          "minutes": 15
+        },
+        {
+          "text": {
+            "ru": "Как только шкварки станут тёмно-коричневыми, сразу влейте воду, чтобы остановить карамелизацию.",
+            "en": "The moment the solids turn deep brown, add the water at once to stop the caramelisation."
+          },
+          "minutes": 4
+        },
+        {
+          "text": {
+            "ru": "Добавьте сахар, соль и изюм и доведите до кипения.",
+            "en": "Add the sugar, salt and raisins and bring it to the boil."
+          },
+          "minutes": 5
+        },
+        {
+          "text": {
+            "ru": "Промойте рис до прозрачной воды и всыпьте в кастрюлю ровным слоем.",
+            "en": "Rinse the rice until the water runs clear and add it to the pot in an even layer."
+          },
+          "minutes": 6
+        },
+        {
+          "text": {
+            "ru": "Варите на среднем огне без крышки, пока жидкость не сравняется с уровнем риса.",
+            "en": "Cook uncovered over medium heat until the liquid falls to the level of the rice."
+          },
+          "minutes": 12
+        },
+        {
+          "text": {
+            "ru": "Накройте, убавьте огонь до минимума и держите двадцать минут, ни разу не открывая.",
+            "en": "Cover it, drop the heat to its lowest and hold it twenty minutes without opening it once."
+          },
+          "minutes": 22
+        }
+      ]
+    },
+    {
+      "slug": "cachapas",
+      "country": "VE",
+      "name": {
+        "ru": "Качапас",
+        "en": "Cachapas"
+      },
+      "nativeName": "Cachapas",
+      "summary": {
+        "ru": "Толстые оладьи из молотой свежей кукурузы, сложенные пополам вокруг мягкого сыра.",
+        "en": "Thick pancakes of ground fresh corn, folded around a soft white cheese."
+      },
+      "category": "breakfast",
+      "diets": [
+        "vegetarian",
+        "gluten-free"
+      ],
+      "difficulty": "easy",
+      "baseServings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 25,
+      "nutritionPerServing": {
+        "calories": 430,
+        "protein": 16,
+        "fat": 20,
+        "carbs": 48
+      },
+      "ingredients": [
+        {
+          "id": "corn",
+          "name": {
+            "ru": "Кукуруза",
+            "en": "Sweetcorn"
+          },
+          "quantity": 800,
+          "unit": "g",
+          "scaling": "linear",
+          "note": {
+            "ru": "зёрна с 6-8 початков",
+            "en": "kernels from 6-8 cobs"
+          }
+        },
+        {
+          "id": "cheese",
+          "name": {
+            "ru": "Мягкий белый сыр",
+            "en": "Soft white cheese"
+          },
+          "quantity": 300,
+          "unit": "g",
+          "scaling": "linear",
+          "note": null
+        },
+        {
+          "id": "milk",
+          "name": {
+            "ru": "Молоко",
+            "en": "Milk"
+          },
+          "quantity": 80,
+          "unit": "ml",
+          "scaling": "damped",
+          "note": null
+        },
+        {
+          "id": "sugar",
+          "name": {
+            "ru": "Сахар",
+            "en": "Sugar"
+          },
+          "quantity": 1,
+          "unit": "tbsp",
+          "scaling": "damped",
+          "note": null
+        },
+        {
+          "id": "butter",
+          "name": {
+            "ru": "Сливочное масло",
+            "en": "Butter"
+          },
+          "quantity": 50,
+          "unit": "g",
+          "scaling": "linear",
+          "note": null
+        },
+        {
+          "id": "salt",
+          "name": {
+            "ru": "Соль",
+            "en": "Salt"
+          },
+          "quantity": 1,
+          "unit": "tsp",
+          "scaling": "damped",
+          "note": null
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "ru": "Срежьте зёрна с початков и пробейте блендером с молоком, сахаром и солью до крупного, но текучего пюре.",
+            "en": "Cut the kernels from the cobs and blend them with the milk, sugar and salt to a coarse but pourable purée."
+          },
+          "minutes": 10
+        },
+        {
+          "text": {
+            "ru": "Дайте тесту постоять десять минут. Крахмал набухнет, и оладьи будут держать форму.",
+            "en": "Let the batter stand ten minutes. The starch swells and the pancakes hold together."
+          },
+          "minutes": 10
+        },
+        {
+          "text": {
+            "ru": "Разогрейте сковороду до среднего жара, смажьте маслом и вылейте половник теста, разровняв в круг сантиметр толщиной.",
+            "en": "Heat a pan to medium, butter it and pour in a ladle of batter, spreading it into a circle a centimetre thick."
+          },
+          "minutes": 4
+        },
+        {
+          "text": {
+            "ru": "Жарьте четыре минуты, пока края не подсохнут и низ не станет пятнистым, переверните и дайте ещё три.",
+            "en": "Cook four minutes, until the edges dry and the underside is mottled, flip and give it three more."
+          },
+          "minutes": 4
+        },
+        {
+          "text": {
+            "ru": "Положите на горячую качапу кусок масла и сыр, сложите пополам и прижмите лопаткой.",
+            "en": "Lay butter and cheese on the hot cachapa, fold it over and press it with a spatula."
+          },
+          "minutes": 3
+        },
+        {
+          "text": {
+            "ru": "Подавайте сразу. Остывшая качапа теряет мягкость и становится похожа на плотный корж.",
+            "en": "Serve at once. A cooled cachapa loses its softness and turns into a dense cake."
+          },
+          "minutes": 2
+        }
+      ]
+    },
+    {
+      "slug": "miso-soup",
+      "country": "JP",
+      "name": {
+        "ru": "Мисо-суп",
+        "en": "Miso soup"
+      },
+      "nativeName": "味噌汁",
+      "summary": {
+        "ru": "Суп из даси и мисо, который готовится десять минут. Кипятить мисо нельзя — от этого пропадает и аромат, и польза.",
+        "en": "A soup of dashi and miso that takes ten minutes. Miso must never boil: boiling takes out both the aroma and the point of it."
+      },
+      "category": "soup",
+      "diets": [
+        "pescatarian"
+      ],
+      "difficulty": "easy",
+      "baseServings": 4,
+      "prepMinutes": 5,
+      "cookMinutes": 15,
+      "nutritionPerServing": {
+        "calories": 110,
+        "protein": 9,
+        "fat": 4,
+        "carbs": 8
+      },
+      "ingredients": [
+        {
+          "id": "water",
+          "name": {
+            "ru": "Вода",
+            "en": "Water"
+          },
+          "quantity": 800,
+          "unit": "ml",
+          "scaling": "linear",
+          "note": null
+        },
+        {
+          "id": "kombu",
+          "name": {
+            "ru": "Комбу",
+            "en": "Kombu"
+          },
+          "quantity": 10,
+          "unit": "g",
+          "scaling": "linear",
+          "note": {
+            "ru": "не мыть, протереть",
+            "en": "wiped, not washed"
+          }
+        },
+        {
+          "id": "katsuobushi",
+          "name": {
+            "ru": "Кацуобуси",
+            "en": "Bonito flakes"
+          },
+          "quantity": 15,
+          "unit": "g",
+          "scaling": "linear",
+          "note": null
+        },
+        {
+          "id": "miso",
+          "name": {
+            "ru": "Паста мисо",
+            "en": "Miso paste"
+          },
+          "quantity": 4,
+          "unit": "tbsp",
+          "scaling": "damped",
+          "note": null
+        },
+        {
+          "id": "tofu",
+          "name": {
+            "ru": "Тофу",
+            "en": "Tofu"
+          },
+          "quantity": 200,
+          "unit": "g",
+          "scaling": "linear",
+          "note": {
+            "ru": "кубиками",
+            "en": "cubed"
+          }
+        },
+        {
+          "id": "wakame",
+          "name": {
+            "ru": "Вакамэ сушёная",
+            "en": "Dried wakame"
+          },
+          "quantity": 1,
+          "unit": "tbsp",
+          "scaling": "damped",
+          "note": null
+        },
+        {
+          "id": "scallion",
+          "name": {
+            "ru": "Зелёный лук",
+            "en": "Spring onion"
+          },
+          "quantity": 2,
+          "unit": "piece",
+          "scaling": "linear",
+          "note": null
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "ru": "Залейте комбу холодной водой и поставьте на слабый огонь. Доводите до состояния «вот-вот закипит» минут десять и выньте водоросль до появления пузырей.",
+            "en": "Cover the kombu with cold water and set it over low heat. Bring it to the edge of a boil over about ten minutes and lift the seaweed out before bubbles appear."
+          },
+          "minutes": 10
+        },
+        {
+          "text": {
+            "ru": "Доведите воду до кипения, всыпьте кацуобуси, сразу снимите с огня и дайте настояться две минуты, пока стружка не осядет.",
+            "en": "Bring the water to the boil, add the bonito flakes, take it off the heat at once and let it stand for two minutes until the flakes sink."
+          },
+          "minutes": 2
+        },
+        {
+          "text": {
+            "ru": "Процедите бульон через сито, не отжимая стружку: отжатая даёт горечь.",
+            "en": "Strain the stock through a sieve without pressing the flakes — pressed flakes turn it bitter."
+          },
+          "minutes": 2
+        },
+        {
+          "text": {
+            "ru": "Замочите вакамэ в холодной воде на пять минут: она вырастет в несколько раз.",
+            "en": "Soak the wakame in cold water for five minutes; it swells several times over."
+          },
+          "minutes": 5
+        },
+        {
+          "text": {
+            "ru": "Прогрейте даси, положите тофу и вакамэ и держите на слабом огне пару минут.",
+            "en": "Warm the dashi, add the tofu and the wakame and hold it at a low heat for a couple of minutes."
+          },
+          "minutes": 2
+        },
+        {
+          "text": {
+            "ru": "Разведите мисо в половнике горячего бульона до однородности, влейте обратно и сразу снимите с огня. Посыпьте зелёным луком.",
+            "en": "Whisk the miso smooth in a ladle of the hot stock, stir it back in and take the pan off the heat immediately. Scatter over the spring onion."
+          },
+          "minutes": 2
+        }
+      ]
+    },
+    {
+      "slug": "pizza-margherita",
+      "country": "IT",
+      "name": {
+        "ru": "Пицца маргарита",
+        "en": "Pizza margherita"
+      },
+      "nativeName": "Pizza margherita",
+      "summary": {
+        "ru": "Тесто долгого брожения, помидоры без варки, моцарелла и базилик. Всё решает время, а не количество ингредиентов.",
+        "en": "A long-fermented dough, uncooked tomato, mozzarella and basil. Time decides everything here, not the number of ingredients."
+      },
+      "category": "main",
+      "diets": [
+        "vegetarian"
+      ],
+      "difficulty": "medium",
+      "baseServings": 4,
+      "prepMinutes": 60,
+      "cookMinutes": 10,
+      "nutritionPerServing": {
+        "calories": 720,
+        "protein": 30,
+        "fat": 26,
+        "carbs": 92
+      },
+      "ingredients": [
+        {
+          "id": "flour",
+          "name": {
+            "ru": "Мука типа 00",
+            "en": "Type 00 flour"
+          },
+          "quantity": 500,
+          "unit": "g",
+          "scaling": "linear",
+          "note": null
+        },
+        {
+          "id": "water",
+          "name": {
+            "ru": "Вода",
+            "en": "Water"
+          },
+          "quantity": 325,
+          "unit": "ml",
+          "scaling": "linear",
+          "note": null
+        },
+        {
+          "id": "yeast",
+          "name": {
+            "ru": "Свежие дрожжи",
+            "en": "Fresh yeast"
+          },
+          "quantity": 1,
+          "unit": "g",
+          "scaling": "damped",
+          "note": null
+        },
+        {
+          "id": "doughsalt",
+          "name": {
+            "ru": "Соль в тесто",
+            "en": "Salt for the dough"
+          },
+          "quantity": 12,
+          "unit": "g",
+          "scaling": "damped",
+          "note": null
+        },
+        {
+          "id": "tomatoes",
+          "name": {
+            "ru": "Помидоры сан-марцано",
+            "en": "San Marzano tomatoes"
+          },
+          "quantity": 400,
+          "unit": "g",
+          "scaling": "linear",
+          "note": null
+        },
+        {
+          "id": "mozzarella",
+          "name": {
+            "ru": "Моцарелла фиор ди латте",
+            "en": "Fior di latte mozzarella"
+          },
+          "quantity": 300,
+          "unit": "g",
+          "scaling": "linear",
+          "note": {
+            "ru": "нарезать и обсушить",
+            "en": "sliced and drained"
+          }
+        },
+        {
+          "id": "basil",
+          "name": {
+            "ru": "Базилик",
+            "en": "Basil"
+          },
+          "quantity": 20,
+          "unit": "g",
+          "scaling": "linear",
+          "note": null
+        },
+        {
+          "id": "oil",
+          "name": {
+            "ru": "Оливковое масло",
+            "en": "Olive oil"
+          },
+          "quantity": 4,
+          "unit": "tbsp",
+          "scaling": "linear",
+          "note": null
+        }
+      ],
+      "steps": [
+        {
+          "text": {
+            "ru": "Растворите дрожжи в воде, добавьте муку и мешайте до грубого теста. Дайте постоять двадцать минут, потом вмешайте соль и вымешивайте десять минут до гладкости.",
+            "en": "Dissolve the yeast in the water, add the flour and mix to a rough dough. Rest it twenty minutes, then work in the salt and knead ten minutes to a smooth ball."
+          },
+          "minutes": 35
+        },
+        {
+          "text": {
+            "ru": "Оставьте на два часа при комнатной температуре, затем разделите на четыре шара и уберите в холодильник на сутки.",
+            "en": "Leave it two hours at room temperature, divide it into four balls and refrigerate for a day."
+          },
+          "minutes": 1440
+        },
+        {
+          "text": {
+            "ru": "Достаньте тесто за три часа до выпечки. Разомните помидоры руками с щепоткой соли — соус готов.",
+            "en": "Take the dough out three hours before baking. Crush the tomatoes by hand with a pinch of salt: the sauce is done."
+          },
+          "minutes": 180
+        },
+        {
+          "text": {
+            "ru": "Разогрейте духовку с камнем или сталью на максимуме не меньше часа. Это дольше, чем кажется нужным, и это обязательно.",
+            "en": "Heat the oven with a stone or steel at full power for at least an hour. It takes longer than seems necessary and it is not optional."
+          },
+          "minutes": 60
+        },
+        {
+          "text": {
+            "ru": "Растяните шар пальцами от центра к краям, оставляя бортик нетронутым. Скалку не берите: она выдавит воздух из бортика, и он не поднимется.",
+            "en": "Stretch a ball with your fingers from the centre outwards, leaving the rim untouched. No rolling pin: it drives the air out of the rim and the crust will not rise."
+          },
+          "minutes": 5
+        },
+        {
+          "text": {
+            "ru": "Нанесите тонкий слой соуса, разложите моцареллу, сбрызните маслом. Выпекайте семь-девять минут до пятнистого бортика и добавьте базилик уже на готовую.",
+            "en": "Spread a thin layer of sauce, lay on the mozzarella and trickle over the oil. Bake seven to nine minutes, until the rim is spotted, and add the basil to the finished pizza."
+          },
+          "minutes": 9
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Ingredient review</h2>
+<p>Connect pantry items to explicit ingredients and reviewed total contents for future grocery calculations.</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<dl class="stats">
+    <div><dt>Reviewed pantry items</dt><dd>{{ mapped_count }}</dd></div>
+    <div><dt>Unresolved pantry items</dt><dd>{{ unmapped_count }}</dd></div>
+</dl>
+<p>Unresolved items are excluded from exact quantity calculations. Their contents have not been guessed.</p>
+<h3>Review pantry contents</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Pantry ingredient review table"><table>
+    <thead><tr><th>Pantry item</th><th>Listed quantity</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>{% for item in items %}<tr>
+        <td>{{ item.name }}</td><td>{{ item.quantity }} {{ item.unit }}</td>
+        <td>{{ 'Unresolved' if item.id in unmapped_ids else 'Reviewed' }}</td>
+        <td><a href="/ingredients/pantry/{{ item.id }}/review">Review contents</a></td>
+    </tr>{% else %}<tr><td colspan="4">No pantry items to review. <a href="/pantry/new">Add an item</a>.</td></tr>{% endfor %}</tbody>
+</table></div>
+<h3>Canonical ingredients</h3>
+<ul>{% for ingredient in ingredients %}
+    <li>{{ ingredient.name }} · {{ ingredient.preparation_state }} · ID {{ ingredient.id }}</li>
+{% else %}<li>No ingredients yet. Create one below before reviewing contents.</li>{% endfor %}</ul>
+<h3 id="create-ingredient">Create an ingredient</h3>
+<p>Use a separate identity when preparation changes its meaning, such as dry versus cooked rice.</p>
+<form class="fields" method="post" action="/ingredients">
+    <label for="ingredient-name">Name</label>
+    <input id="ingredient-name" name="name" value="{{ values.get('name', '') }}" required>
+    <label for="preparation-state">Preparation state</label>
+    <input id="preparation-state" name="preparation_state" value="{{ values.get('preparation_state', 'unspecified') }}" required>
+    <label for="ingredient-category">Category (optional)</label>
+    <select id="ingredient-category" name="category_id"><option value="">Unspecified</option>
+    {% for category in categories %}<option value="{{ category.id }}" {% if values.get('category_id', '') == category.id|string %}selected{% endif %}>{{ category.name }}</option>{% endfor %}
+    </select>
+    <div><button type="submit">Create ingredient</button></div>
+</form>
+<h3>Find reviewed alias candidates</h3>
+<form class="filters" method="get" action="/ingredients">
+    <label>Exact alias<input name="alias" value="{{ alias }}" required></label>
+    <button type="submit">Find candidates</button>
+</form>
+{% if alias %}
+<p>Candidates for “{{ alias }}”. Matching ignores ASCII letter case; it does not choose an ingredient for you.</p>
+<ul>{% for ingredient in candidates %}<li>{{ ingredient.name }} · {{ ingredient.preparation_state }} · ID {{ ingredient.id }}</li>
+{% else %}<li>No reviewed alias candidates found.</li>{% endfor %}</ul>
+{% endif %}
+<h3>Record a reviewed alias</h3>
+<form class="fields" method="post" action="/ingredients/aliases">
+    <label for="alias-ingredient">Ingredient</label>
+    <select id="alias-ingredient" name="ingredient_id" required><option value="">Select an ingredient</option>
+    {% for ingredient in ingredients %}<option value="{{ ingredient.id }}" {% if values.get('ingredient_id') == ingredient.id %}selected{% endif %}>{{ ingredient.name }} · {{ ingredient.preparation_state }} · {{ ingredient.id }}</option>{% endfor %}
+    </select>
+    <label for="reviewed-alias">Alias</label>
+    <input id="reviewed-alias" name="alias" value="{{ values.get('alias', '') }}" required>
+    <label for="alias-review-note">Review note</label>
+    <input id="alias-review-note" name="review_note" value="{{ values.get('review_note', '') }}" required>
+    <div><button type="submit">Save reviewed alias</button></div>
+</form>
+{% endblock %}

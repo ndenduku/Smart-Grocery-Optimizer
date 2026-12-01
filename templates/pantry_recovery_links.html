@@ -1,0 +1,3 @@
+{# Only snapshot-bound conflicting holdings are offered as item-specific actions. #}
+{% for item in review_items %}<p><a href="/ingredients/pantry/{{ item.id }}/review">Review contents for {{ item.name }}</a></p>{% else %}<p><a href="/ingredients">Review pantry ingredient mappings</a></p>{% endfor %}
+<p>Confirm the ingredient and compatible total contents, then return and recalculate. No conversion has been assumed.</p>

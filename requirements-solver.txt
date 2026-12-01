@@ -1,0 +1,4 @@
+# Optional compatibility-spike dependency; not part of the application install.
+# Installation requires separate approval. Keep the backend release explicit.
+# Transitive dependencies are not fully locked by this file.
+ortools==9.15.6755

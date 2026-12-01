@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<h2>Rename category</h2><p>Current name: <strong>{{ category.name }}</strong> · {{ category.pantry_count }} pantry item(s).</p>
+<p>Existing items keep this category. This does not change their names, quantities, prices or reviewed ingredient contents.</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form class="fields" method="post" action="/categories/{{ category.id }}/edit"><input type="hidden" name="form_token" value="{{ form_token }}">
+<label for="category-name">New category name</label><input id="category-name" name="name" value="{{ name }}" maxlength="100" required>
+<div><button type="submit">Save category name</button> <a href="/categories">Cancel</a></div></form>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Nutrition needs setup</h2>
+<p>Nutrition requires database version 6 and a registered local owner configured with SMART_GROCERY_OWNER_ID.</p>
+<p>Opening this page does not migrate the database or register an owner. See README.md for explicit setup steps.</p>
+{% include "setup_link.html" %}
+{% endblock %}

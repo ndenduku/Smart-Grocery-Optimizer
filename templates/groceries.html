@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Grocery preview</h2>
+<p>Select recipes and the total servings you want from each. Shared ingredients are combined before reviewed pantry stock is subtracted.</p>
+<p>This is a read-only preview. It does not save a meal plan, reserve stock, or make purchases.</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form method="get" action="/groceries/preview">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Recipe selection table"><table>
+        <thead><tr><th>Select recipe</th><th>Base yield</th><th>Requested servings</th></tr></thead>
+        <tbody>{% for stored in recipes %}<tr>
+            <td><label class="confirmation"><input type="checkbox" name="recipe_id" value="{{ stored.recipe.id }}" {% if stored.recipe.id in selected %}checked{% endif %}> {{ stored.recipe.name }}</label></td>
+            <td>{{ stored.recipe.base_servings }}</td>
+            <td><label>Servings for {{ stored.recipe.name }}<input name="servings_{{ stored.recipe.id }}" value="{{ servings.get(stored.recipe.id, stored.recipe.base_servings|string) }}" maxlength="39"></label></td>
+        </tr>{% else %}<tr><td colspan="3">No recipes available. <a href="/recipes/new">Create a recipe</a> first.</td></tr>{% endfor %}</tbody>
+    </table></div>
+    <p><button type="submit" {% if not recipes %}disabled{% endif %}>Calculate grocery preview</button></p>
+</form>
+{% if preview %}
+<p><a class="button" href="{{ shopping_url }}">Estimate packages at a store</a></p>
+{% include "grocery_results.html" %}
+{% endif %}
+{% endblock %}

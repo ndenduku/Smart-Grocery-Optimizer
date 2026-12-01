@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Ingredient review needs setup</h2>
+<p role="status">This database is not ready for ingredient review. An approved database upgrade is needed before using these pages.</p>
+<p>Your existing pantry and reports remain available. No upgrade has been run automatically.</p>
+{% include "setup_link.html" %}
+<p><a class="button" href="/pantry">Return to pantry</a></p>
+{% endblock %}

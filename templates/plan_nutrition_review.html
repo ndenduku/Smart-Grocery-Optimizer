@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Plan nutrition needs recipe review</h2>
+<p class="notice" role="alert">{{ error }}</p>
+<p><a href="/meal-plans/{{ plan_id }}/edit">Edit and review plan</a> · <a href="/meal-plans/{{ plan_id }}">Back to plan</a></p>
+{% endblock %}

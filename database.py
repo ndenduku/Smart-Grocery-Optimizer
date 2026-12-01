@@ -1,10 +1,30 @@
 """Explicit initialization: python database.py. App requests never create a database."""
 from contextlib import contextmanager
 from pathlib import Path
+import os
 import sqlite3
 
 BASE_DIR = Path(__file__).resolve().parent
-DATABASE_PATH = BASE_DIR / "pantry.db"
+
+
+def configured_database_path():
+    """Read configuration at import time; relative paths use the project folder."""
+    configured_path = os.environ.get("SMART_GROCERY_DATABASE_PATH")
+    # Preserve the existing database unless an override is explicitly provided.
+    if configured_path is None:
+        return BASE_DIR / "pantry.db"
+    # Reject a blank override so a configuration mistake cannot select pantry.db.
+    if not configured_path.strip():
+        raise ValueError("SMART_GROCERY_DATABASE_PATH must not be empty.")
+    path = Path(configured_path)
+    # Anchor relative paths here, regardless of where the server is launched.
+    if not path.is_absolute():
+        path = BASE_DIR / path
+    return path.resolve()
+
+
+# Choose once when this module loads; set the environment before starting the app.
+DATABASE_PATH = configured_database_path()
 
 
 @contextmanager
@@ -36,6 +56,21 @@ ITEM_SELECT = """SELECT p.*, c.name AS category_name
 def list_items():
     with connection() as conn:
         return conn.execute(ITEM_SELECT + " ORDER BY p.name, p.id").fetchall()
+
+
+def pantry_overview():
+    """Read pantry rows and optional mapping presence in one coherent snapshot.
+
+    None means the legacy schema has no mapping table, not that every holding is
+    reviewed. This read never initializes or migrates the selected database.
+    """
+    with connection() as conn:
+        conn.execute('BEGIN')
+        items = conn.execute(ITEM_SELECT + ' ORDER BY p.name, p.id').fetchall()
+        supported = conn.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?",
+                                 ('pantry_ingredient_mappings',)).fetchone()
+        reviewed = frozenset(row[0] for row in conn.execute('SELECT pantry_item_id FROM pantry_ingredient_mappings')) if supported else None
+        return items, reviewed
 
 
 def save_item(name, category_id, quantity, unit, unit_price_cents, item_id=None):

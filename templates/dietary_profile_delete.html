@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}<h2>Delete {{ stored.profile.name }}?</h2>
+<p>Revision {{ stored.revision }}. This deletes the profile and its choices. Owner-specific ingredient reviews and saved recipes/plans remain available.</p>
+<form method="post"><input type="hidden" name="form_token" value="{{ form_token }}"><input type="hidden" name="revision" value="{{ stored.revision }}">
+<label><input type="checkbox" name="confirmed" value="yes" required>Delete this profile.</label><button type="submit">Delete profile</button></form>
+<p><a href="/dietary-profiles">Cancel</a></p>{% endblock %}

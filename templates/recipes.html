@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Recipes</h2>
+<p>Local profile: <strong>{{ owner_label }}</strong></p>
+<p>Browse your recipes and public recipes. Serving previews calculate ingredients without changing pantry stock.</p>
+<p><a class="button" href="/recipes/new">Create recipe</a></p>
+<p><a href="/recipe-library">Explore 501 source recipes with search and dietary filters</a> · Review ingredients before importing.</p>
+<p><a href="/groceries">Preview groceries from selected recipes</a></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Recipes table"><table>
+    <thead><tr><th>Recipe</th><th>Base servings</th><th>Visibility</th><th>Access</th></tr></thead>
+    <tbody>{% for stored in recipes %}<tr>
+        <td><a href="/recipes/{{ stored.recipe.id }}">{{ stored.recipe.name }}</a></td>
+        <td>{{ stored.recipe.base_servings }}</td><td>{{ stored.recipe.visibility|title }}</td>
+        <td>{{ 'Your recipe' if stored.recipe.owner_id == actor else 'Read only' }}</td>
+    </tr>{% else %}<tr><td colspan="4">No recipes yet for this profile. <a href="/ingredients#create-ingredient">Create ingredient identities</a> if needed, then <a href="/recipes/new">create your first recipe</a>. Pantry stock is optional; ingredient identities are required.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}

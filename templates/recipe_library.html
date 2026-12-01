@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Recipe library · Smart Grocery Optimizer{% endblock %}
+{% block content %}
+<h2>Recipe library</h2>
+<p>Explore {{ bundle.recipes|length }} source recipes from {{ bundle.countries|length }} countries. Read instructions and reported macros, then review ingredients to add a recipe to your local catalog for planning.</p>
+<p>Source: {{ bundle.attribution }} · version {{ bundle.version }} · <a href="{{ bundle.landingPage }}">Dataset</a> · <a href="{{ bundle.licenseUrl }}">{{ bundle.license }}</a>. Offline collection, without photos or background downloads.</p>
+{% if error %}<p class="error" role="alert">{{ error }} No recipes are shown until the filters are corrected.</p>{% endif %}
+<form method="get" action="/recipe-library" class="library-filters">
+<div class="library-filter-grid">
+<label>Search recipes or ingredients<input type="search" name="q" value="{{ filters.query }}" maxlength="200" placeholder="e.g. chickpea, rice, soup"></label>
+<label>Category<select name="category"><option value="">All categories</option>{% for category in categories %}<option value="{{ category }}" {% if filters.category == category %}selected{% endif %}>{{ category|title }}</option>{% endfor %}</select></label>
+<label>Country<select name="country"><option value="">All countries</option>{% for country in countries %}<option value="{{ country.code }}" {% if filters.country == country.code %}selected{% endif %}>{{ country.name.en }}</option>{% endfor %}</select></label>
+<label>Difficulty<select name="difficulty"><option value="">Any difficulty</option>{% for difficulty in ['easy','medium','hard'] %}<option value="{{ difficulty }}" {% if filters.difficulty == difficulty %}selected{% endif %}>{{ difficulty|title }}</option>{% endfor %}</select></label>
+<label>Maximum prep + cooking time (minutes)<input type="number" name="max_minutes" min="1" max="1440" value="{{ filters.max_minutes if filters.max_minutes is not none else '' }}"></label>
+<label>Minimum source protein per serving (g)<input type="number" name="min_protein" min="0" max="200" step="0.1" value="{{ filters.min_protein if filters.min_protein is not none else '' }}"></label>
+<label>Sort by<select name="sort">{% for key,label in [('name','Recipe name'),('time','Shortest source time'),('protein','Highest source protein')] %}<option value="{{ key }}" {% if filters.sort == key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+</div>
+<fieldset><legend>Dietary restrictions — listed-ingredient screening</legend>
+<label>Eating pattern<select name="diet"><option value="">No eating-pattern filter</option>{% for key,label in diets.items() %}<option value="{{ key }}" {% if filters.diet == key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+<p>Avoid these listed ingredients:</p><div class="library-restrictions">{% for key,label in allergens.items() %}<label class="confirmation"><input type="checkbox" name="avoid" value="{{ key }}" {% if key in filters.avoid %}checked{% endif %}><span>{{ label }}</span></label>{% endfor %}</div>
+<p id="dietary-screening-help">Every selected restriction must match current listed-ingredient evidence. {{ screened_count }} recipes have assessments from explicit ingredient rules or editorial reviews; unclear compounds and preparation notes can still need review. Missing publisher tags do not prove a recipe is unsuitable, and publisher tags alone do not prove a match.</p>
+<label class="confirmation"><input type="checkbox" name="include_unknown" value="yes" {% if filters.include_unknown %}checked{% endif %} aria-describedby="dietary-screening-help"><span>Also show recipes needing dietary review (clearly marked; known exclusions remain hidden)</span></label>
+<p class="notice">These filters screen the listed source ingredients, including optional ingredients and garnishes. They do not certify allergen-free food, product labels or cross-contact. Check the actual products and any recipe adaptations. Tree nuts here include almonds, Brazil nuts, cashews, hazelnuts, macadamias, pecans, pine nuts, pistachios and walnuts; coconut is not covered.</p>
+</fieldset>
+<details><summary>Optional publisher label filter</summary><label>Publisher's original dietary label<select name="publisher_label"><option value="">Any publisher label</option>{% for key in ['vegetarian','vegan','pescatarian','gluten-free'] %}<option value="{{ key }}" {% if filters.publisher_label == key %}selected{% endif %}>{{ key|replace('-', ' ')|title }} — unverified source label</option>{% endfor %}</select></label><p>This searches publisher metadata only. It does not enable dietary screening; source labels can conflict with listed ingredients. Use the dietary restrictions above to require a screened match.</p></details>
+<p><button type="submit">Apply filters</button> <a href="/recipe-library">Clear all filters</a></p>
+</form>
+<div role="status" class="library-results-summary"><h3>{{ result.total }} recipe{{ '' if result.total == 1 else 's' }} found</h3>
+{% if filters.restrictions %}<p>Requiring: {% for rule in filters.restrictions %}{{ diet_rules[rule] }}{{ ', ' if not loop.last else '' }}{% endfor %}. {{ result.excluded }} excluded by reviewed listed ingredients. {{ result.unknown }} need dietary review{% if not filters.include_unknown %} and are hidden{% endif %}.</p>{% endif %}
+<p>Showing page {{ result.page }} of {{ result.pages }} · up to 24 recipes per page.</p></div>
+<div class="task-grid library-cards">{% for row in result.rows %}{% set source = row.source %}
+<article class="task-card">
+<span class="task-step">{{ source.category|title }} · {% for country in countries if country.code == source.country %}{{ country.name.en }}{% endfor %}</span>
+<h4><a href="/recipe-library/{{ source.slug }}">{{ source.name.en }}</a></h4>
+<span>{{ row.minutes }} min prep + cooking · {{ source.difficulty|title }} · {{ source.baseServings }} source servings</span>
+{% if filters.restrictions %}<strong class="{{ 'notice' if row.state == 'needs_review' else 'data-label' }}">{{ 'Needs dietary review — not a confirmed match' if row.state == 'needs_review' else 'Matches selected listed-ingredient checks' }}</strong>{% else %}<span>{{ 'Editorial ingredient screening available' if row.screen.method == 'editorial' else 'Exact ingredient-rule assessment available' if row.screen.reviewed else 'Dietary ingredients not screened yet' }}</span>{% endif %}
+<span>Publisher labels (unverified): {{ source.diets|join(', ') if source.diets else 'none supplied' }}</span>
+<span>Source estimate per serving: {{ source.nutritionPerServing.calories }} kcal · {{ source.nutritionPerServing.protein }} g protein · {{ source.nutritionPerServing.carbs }} g carbs · {{ source.nutritionPerServing.fat }} g fat</span>
+<a href="/recipe-library/{{ source.slug }}">Read recipe and review for import</a>
+</article>{% else %}<p>No recipes match these filters. Change the filters or include recipes needing review. Missing matches do not establish that no suitable recipe exists.</p>{% endfor %}</div>
+<nav aria-label="Recipe library pages" class="library-pagination">{% if result.page > 1 %}<a rel="prev" href="{{ page_url(result.page-1) }}">Previous page</a>{% endif %}<span>Page {{ result.page }} of {{ result.pages }}</span>{% if result.page < result.pages %}<a rel="next" href="{{ page_url(result.page+1) }}">Next page</a>{% endif %}</nav>
+<p class="notice">Source macros are publisher estimates for the original recipe, not verified nutrition for an imported adaptation. They are not used by nutrition targets or the planner. Fiber is not supplied. Time estimates are also publisher-reported.</p>
+<p>Browsing and filtering save no recipes or dietary preferences. Local planning profiles are managed separately under <a href="/dietary-profiles">Ingredient profiles</a>; source filters are not automatically applied to imported recipes or plans.</p>
+<p><a href="/recipes">Your local recipes</a> · <a href="/budget-builder">Budget meal builder</a></p>
+{% endblock %}

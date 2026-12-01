@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ snapshot.stored_recipe.recipe.name }} — nutrition preview</h2>
+<form method="get"><label>Requested servings<input name="servings" value="{{ snapshot.nutrition.requested_servings }}" required></label><button type="submit">Recalculate</button></form>
+<p>As of {{ as_of }}. Exact fractions are retained. Unknown is never zero. This preview changes no stock or recipe.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Recipe nutrition table"><table><thead><tr><th>Nutrient</th><th>Known subtotal</th><th>Full total</th><th>Per serving</th><th>Missing ingredient coverage</th></tr></thead><tbody>
+{% for field, unit in fields.items() %}<tr><th>{{ field }} ({{ unit }})</th><td>{{ getattr(snapshot.nutrition.summary.known_subtotal, field) }}</td><td>{{ getattr(snapshot.nutrition.summary.total, field) if getattr(snapshot.nutrition.summary.total, field) is not none else 'Unknown' }}</td><td>{{ getattr(snapshot.nutrition.per_serving, field) if getattr(snapshot.nutrition.per_serving, field) is not none else 'Unknown' }}</td><td>{% for identity in snapshot.nutrition.summary.missing_by_nutrient[field] %}{{ snapshot.ingredients[identity].name }} {% endfor %}</td></tr>{% endfor %}
+</tbody></table></div>
+<h3>Coverage and selected sources</h3>
+{% for line in snapshot.nutrition.summary.contributions %}<p>{{ snapshot.ingredients[line.ingredient_id].name }} · {{ line.state }} · selection {{ snapshot.selections[line.ingredient_id].state }}.
+{% if line.observation %}{{ line.observation.source }} · {{ line.observation.source_reference }} · version {{ line.observation.source_version or 'not supplied' }} · basis {{ basis_text(line.observation.basis) }} · {{ line.observation.preparation_state }}. Observed {{ line.observation.observed_at }}, recorded {{ line.observation.recorded_at }}, stored {{ snapshot.selections[line.ingredient_id].record.stored_at }}. Review: {{ snapshot.selections[line.ingredient_id].review_note }} ({{ snapshot.selections[line.ingredient_id].reviewed_at }}).{% endif %}
+<a href="/nutrition/ingredients/{{ line.ingredient_id }}">Review evidence</a></p>{% endfor %}
+<p><a href="/recipes/{{ snapshot.stored_recipe.recipe.id }}">Back to recipe</a></p>
+{% endblock %}

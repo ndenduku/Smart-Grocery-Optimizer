@@ -1,0 +1,557 @@
+{
+  "version": 1,
+  "source_sha256": "41fdc0572b7272ca557d2df22a0fac1cc1f18146e97ebd2c8258c395daf87d8a",
+  "scope": "Editorial screening of complete listed source ingredients and notes only; not a product-label, cross-contact, cooking or medical certification. No optional ingredient is silently removed. Missing/stale reviews remain unknown.",
+  "tree_nuts": "Almond, Brazil nut, cashew, hazelnut, macadamia, pecan, pine nut, pistachio, walnut; coconut is not covered.",
+  "reviews": [
+    {
+      "slug": "chapati-kenyan",
+      "source_fingerprint": "48c132dc1ea3162c0872d14910638a38006d45a3a6e459121055ca12f9ea1499",
+      "excluded": [
+        "gluten-free"
+      ],
+      "uncertain": [
+        "peanuts",
+        "tree-nuts",
+        "soy",
+        "sesame"
+      ],
+      "note": "Wheat dough is explicit in the source description; unspecified vegetable oil needs label review for oil-source restrictions.",
+      "matches": [
+        "vegetarian",
+        "vegan",
+        "pescatarian",
+        "milk",
+        "eggs",
+        "fish",
+        "shellfish"
+      ]
+    },
+    {
+      "slug": "arroz-con-coco",
+      "source_fingerprint": "be8de7d76b6e0bdfffb24dfe3a7759cb208a13d4d169438e608c9fc45d91bb48",
+      "excluded": [],
+      "uncertain": [],
+      "note": "Listed coconut milk is plant milk. Coconut is not included in this filter’s tree-nut list; verify its packaged ingredients separately.",
+      "matches": [
+        "vegetarian",
+        "vegan",
+        "pescatarian",
+        "gluten-free",
+        "milk",
+        "eggs",
+        "peanuts",
+        "tree-nuts",
+        "soy",
+        "fish",
+        "shellfish",
+        "sesame"
+      ]
+    },
+    {
+      "slug": "cachapas",
+      "source_fingerprint": "46d92e40bdd19853385f70d073adb560362152219c02ac74d56f4fb63ef25cbb",
+      "excluded": [
+        "vegan",
+        "milk"
+      ],
+      "uncertain": [
+        "vegetarian",
+        "pescatarian"
+      ],
+      "note": "Cheese, milk and butter are explicit; the cheese rennet source is unspecified.",
+      "matches": [
+        "gluten-free",
+        "eggs",
+        "peanuts",
+        "tree-nuts",
+        "soy",
+        "fish",
+        "shellfish",
+        "sesame"
+      ]
+    },
+    {
+      "slug": "miso-soup",
+      "source_fingerprint": "7b4a9ed74cabcff9f3f4bc7a6610bb82fa1389a1cbf6e9eb7cc8cf9018a3b973",
+      "excluded": [
+        "vegetarian",
+        "vegan",
+        "fish",
+        "soy"
+      ],
+      "uncertain": [
+        "gluten-free",
+        "milk",
+        "eggs",
+        "peanuts",
+        "tree-nuts",
+        "shellfish",
+        "sesame"
+      ],
+      "note": "Bonito is fish and tofu is soy. The composition of the miso paste needs product-label review, including grain base.",
+      "matches": [
+        "pescatarian"
+      ]
+    },
+    {
+      "slug": "pizza-margherita",
+      "source_fingerprint": "7758155298f39982394e3409aba22acfadc0bf9143bd51a776c1b28eed750cf5",
+      "excluded": [
+        "vegan",
+        "gluten-free",
+        "milk"
+      ],
+      "uncertain": [
+        "vegetarian",
+        "pescatarian"
+      ],
+      "note": "Wheat type 00 flour and dairy mozzarella are explicit; mozzarella rennet source is unspecified.",
+      "matches": [
+        "eggs",
+        "peanuts",
+        "tree-nuts",
+        "soy",
+        "fish",
+        "shellfish",
+        "sesame"
+      ]
+    },
+    {
+      "slug": "ratatouille",
+      "source_fingerprint": "1425bd54296ef9b0f89a0eabcc321970fa76b202e019fd8eed380459e847b2c0",
+      "excluded": [],
+      "uncertain": [],
+      "note": "Listed vegetables, olive oil, herbs, salt and pepper; no compound sauces or substitutions listed.",
+      "matches": [
+        "vegetarian",
+        "vegan",
+        "pescatarian",
+        "gluten-free",
+        "milk",
+        "eggs",
+        "peanuts",
+        "tree-nuts",
+        "soy",
+        "fish",
+        "shellfish",
+        "sesame"
+      ]
+    },
+    {
+      "slug": "guacamole",
+      "source_fingerprint": "0a48c12ca09d844996a833f8ab1b376ca9d373d575ad2bd45e4a4bcd3ef8c1f2",
+      "excluded": [],
+      "uncertain": [],
+      "note": "Listed avocado, lime, vegetables, coriander and salt; no compound sauces or substitutions listed.",
+      "matches": [
+        "vegetarian",
+        "vegan",
+        "pescatarian",
+        "gluten-free",
+        "milk",
+        "eggs",
+        "peanuts",
+        "tree-nuts",
+        "soy",
+        "fish",
+        "shellfish",
+        "sesame"
+      ]
+    },
+    {
+      "slug": "hummus",
+      "source_fingerprint": "bec125bb1dfad8c973cd8a6aa7f54fd43d370d5b9f49b0ad4bd82eb9ac6f6a62",
+      "excluded": [
+        "sesame"
+      ],
+      "uncertain": [],
+      "note": "Tahini is sesame paste; the remaining listed ingredients are chickpeas, water, olive oil, lemon, garlic, cumin, salt and bicarbonate.",
+      "matches": [
+        "vegetarian",
+        "vegan",
+        "pescatarian",
+        "gluten-free",
+        "milk",
+        "eggs",
+        "peanuts",
+        "tree-nuts",
+        "soy",
+        "fish",
+        "shellfish"
+      ]
+    },
+    {
+      "slug": "menemen",
+      "source_fingerprint": "7a4bde5fd6013cb9300c7ed4ce77cc1d15cd7fef3110a3dcc9ca4fc11d958b51",
+      "excluded": [
+        "vegan",
+        "milk",
+        "eggs"
+      ],
+      "uncertain": [
+        "vegetarian",
+        "pescatarian"
+      ],
+      "note": "Eggs, butter and white cheese are explicit; cheese rennet source is unspecified.",
+      "matches": [
+        "gluten-free",
+        "peanuts",
+        "tree-nuts",
+        "soy",
+        "fish",
+        "shellfish",
+        "sesame"
+      ]
+    },
+    {
+      "slug": "shakshuka",
+      "source_fingerprint": "bb1ea152186a8b8e13e1cf753968f90083eabacbc8be312db14dd584a196a962",
+      "excluded": [
+        "vegan",
+        "milk",
+        "eggs"
+      ],
+      "uncertain": [
+        "vegetarian",
+        "pescatarian",
+        "gluten-free",
+        "peanuts",
+        "tree-nuts",
+        "soy",
+        "fish",
+        "shellfish",
+        "sesame"
+      ],
+      "note": "Eggs and feta are explicit. Harissa composition and feta rennet source are unspecified; other restrictions need review.",
+      "matches": []
+    },
+    {
+      "slug": "ful-medames",
+      "source_fingerprint": "07c1ec473c9f2b131f21c4323cf6aa69b25de7ea434eaad9d5e60cdbfad4ebf9",
+      "excluded": [],
+      "uncertain": [],
+      "note": "Listed beans, garlic, lemons, olive oil, cumin, tomato, parsley, chilli and salt.",
+      "matches": [
+        "vegetarian",
+        "vegan",
+        "pescatarian",
+        "gluten-free",
+        "milk",
+        "eggs",
+        "peanuts",
+        "tree-nuts",
+        "soy",
+        "fish",
+        "shellfish",
+        "sesame"
+      ]
+    },
+    {
+      "slug": "tabbouleh",
+      "source_fingerprint": "10970ebf428c0a266a6e8de8b47201cb781187ba31671b86da3763ad1ea8d771",
+      "excluded": [
+        "gluten-free"
+      ],
+      "uncertain": [],
+      "note": "Bulgur is wheat; remaining listed ingredients are herbs, vegetables, lemon, olive oil, allspice and salt.",
+      "matches": [
+        "vegetarian",
+        "vegan",
+        "pescatarian",
+        "milk",
+        "eggs",
+        "peanuts",
+        "tree-nuts",
+        "soy",
+        "fish",
+        "shellfish",
+        "sesame"
+      ]
+    },
+    {
+      "slug": "rice-and-peas",
+      "source_fingerprint": "1c273259b1c202c650ba19c6f331489a261fd66aa940cbb7c7a0f4b29dbed952",
+      "excluded": [],
+      "uncertain": [],
+      "note": "Listed beans, rice, coconut milk, chilli, herbs, garlic and salt. Coconut is outside this filter’s tree-nut list.",
+      "matches": [
+        "vegetarian",
+        "vegan",
+        "pescatarian",
+        "gluten-free",
+        "milk",
+        "eggs",
+        "peanuts",
+        "tree-nuts",
+        "soy",
+        "fish",
+        "shellfish",
+        "sesame"
+      ]
+    },
+    {
+      "slug": "tostones",
+      "source_fingerprint": "fd3422e70ac12a02542dec9a745720fd07c44d6450bcfee07cf810b5752b8f54",
+      "excluded": [],
+      "uncertain": [
+        "peanuts",
+        "tree-nuts",
+        "soy",
+        "sesame"
+      ],
+      "note": "Plantains and other listed ingredients are plant-based; unspecified frying oil needs oil-source label review.",
+      "matches": [
+        "vegetarian",
+        "vegan",
+        "pescatarian",
+        "gluten-free",
+        "milk",
+        "eggs",
+        "fish",
+        "shellfish"
+      ]
+    },
+    {
+      "slug": "misir-wat",
+      "source_fingerprint": "c28980bb7bbaff5a3f0a3ded3fac459398992ef2652d877310132299ffdd10fe",
+      "excluded": [],
+      "uncertain": [
+        "vegetarian",
+        "vegan",
+        "pescatarian",
+        "gluten-free",
+        "milk",
+        "eggs",
+        "peanuts",
+        "tree-nuts",
+        "soy",
+        "fish",
+        "shellfish",
+        "sesame"
+      ],
+      "note": "The full berbere blend composition and neutral oil source are unspecified. Publisher labels alone do not resolve these restrictions.",
+      "matches": []
+    },
+    {
+      "slug": "sukuma-wiki",
+      "source_fingerprint": "4e5a97cb4f06e2bead3cae263887f2d161db0cd0183a9c9514093c4e553f495f",
+      "excluded": [],
+      "uncertain": [
+        "peanuts",
+        "tree-nuts",
+        "soy",
+        "sesame"
+      ],
+      "note": "Listed greens, vegetables and spices; unspecified vegetable oil needs oil-source label review.",
+      "matches": [
+        "vegetarian",
+        "vegan",
+        "pescatarian",
+        "gluten-free",
+        "milk",
+        "eggs",
+        "fish",
+        "shellfish"
+      ]
+    },
+    {
+      "slug": "chakalaka",
+      "source_fingerprint": "0f2d78ad91760e94e8221cb969f782be49d05865b1d23586eb03956de97e4f6a",
+      "excluded": [],
+      "uncertain": [
+        "vegetarian",
+        "vegan",
+        "pescatarian",
+        "gluten-free",
+        "milk",
+        "eggs",
+        "peanuts",
+        "tree-nuts",
+        "soy",
+        "fish",
+        "shellfish",
+        "sesame"
+      ],
+      "note": "Baked beans and curry powder are compound products with unspecified composition; vegetable oil source is also unspecified.",
+      "matches": []
+    },
+    {
+      "slug": "gallo-pinto",
+      "source_fingerprint": "a4c0f0665b4a6d5b92f709bf219a7cb5ad70fc8dae6103ee33ecc81f48b79e45",
+      "excluded": [
+        "vegan",
+        "eggs"
+      ],
+      "uncertain": [
+        "vegetarian",
+        "pescatarian",
+        "gluten-free",
+        "milk",
+        "peanuts",
+        "tree-nuts",
+        "soy",
+        "fish",
+        "shellfish",
+        "sesame"
+      ],
+      "note": "Eggs to serve remain a listed ingredient despite the publisher vegan tag. Salsa Lizano and vegetable oil composition need review; no listed garnish is silently removed.",
+      "matches": []
+    },
+    {
+      "slug": "moros-y-cristianos",
+      "source_fingerprint": "c3a6380242fd3b2c57e348cfe9664ff1952c32f665a630ec6ed82e43926be024",
+      "excluded": [],
+      "uncertain": [],
+      "note": "Listed beans, rice, vegetables, herbs, wine vinegar, olive oil and salt; no compound stock or sauce is listed.",
+      "matches": [
+        "vegetarian",
+        "vegan",
+        "pescatarian",
+        "gluten-free",
+        "milk",
+        "eggs",
+        "peanuts",
+        "tree-nuts",
+        "soy",
+        "fish",
+        "shellfish",
+        "sesame"
+      ]
+    },
+    {
+      "slug": "moqueca-baiana",
+      "source_fingerprint": "7f050192d2d0b214a125c854d8dbf0614a23d8a7c2e4eafd336921b8c5832140",
+      "excluded": [
+        "vegetarian",
+        "vegan",
+        "fish",
+        "shellfish"
+      ],
+      "uncertain": [],
+      "note": "White fish and prawns are explicit; remaining listed ingredients include coconut milk, palm oil, vegetables, rice and seasonings.",
+      "matches": [
+        "pescatarian",
+        "gluten-free",
+        "milk",
+        "eggs",
+        "peanuts",
+        "tree-nuts",
+        "soy",
+        "sesame"
+      ]
+    },
+    {
+      "slug": "ceviche",
+      "source_fingerprint": "f8136a3dbe093e13bcab6a8c7a8b5ab14e0058e104f1d3b8cbb9f7b7bd6d1f9b",
+      "excluded": [
+        "vegetarian",
+        "vegan",
+        "fish"
+      ],
+      "uncertain": [],
+      "note": "White fish is explicit; remaining listed ingredients are lime, vegetables, corn and salt.",
+      "matches": [
+        "pescatarian",
+        "gluten-free",
+        "milk",
+        "eggs",
+        "peanuts",
+        "tree-nuts",
+        "soy",
+        "shellfish",
+        "sesame"
+      ]
+    },
+    {
+      "slug": "gravlaks",
+      "source_fingerprint": "c8907a13443910c9305e7db19f993f26133b12ce8bd6e0d5637f68c1e67562bd",
+      "excluded": [
+        "vegetarian",
+        "vegan",
+        "fish"
+      ],
+      "uncertain": [
+        "gluten-free",
+        "milk",
+        "eggs",
+        "peanuts",
+        "tree-nuts",
+        "soy",
+        "shellfish",
+        "sesame"
+      ],
+      "note": "Salmon is explicit; mustard, vinegar and oil for the sauce lack complete product specifications. Alcohol is optional but not silently removed.",
+      "matches": [
+        "pescatarian"
+      ]
+    },
+    {
+      "slug": "dal-tadka",
+      "source_fingerprint": "675ff69641c3c16f74c5b48b574856585e82d6bd62568c2cbaea2bb0bdf7249b",
+      "excluded": [
+        "vegan",
+        "milk"
+      ],
+      "uncertain": [
+        "gluten-free",
+        "eggs",
+        "peanuts",
+        "tree-nuts",
+        "soy",
+        "fish",
+        "shellfish",
+        "sesame"
+      ],
+      "note": "Ghee is dairy. Asafoetida may have a wheat or other carrier; its compound-product composition is unspecified.",
+      "matches": [
+        "vegetarian",
+        "pescatarian"
+      ]
+    },
+    {
+      "slug": "dal-bhat",
+      "source_fingerprint": "85ed8a0c920cc60059026e884a0923c97f5b8d4ac428ad346bbc6c18986e8aee",
+      "excluded": [
+        "vegan",
+        "milk"
+      ],
+      "uncertain": [],
+      "note": "Ghee is dairy; remaining listed ingredients are lentils, rice, spices, garlic and vegetables, including the explicit greens alternatives.",
+      "matches": [
+        "vegetarian",
+        "pescatarian",
+        "gluten-free",
+        "eggs",
+        "peanuts",
+        "tree-nuts",
+        "soy",
+        "fish",
+        "shellfish",
+        "sesame"
+      ]
+    },
+    {
+      "slug": "colcannon",
+      "source_fingerprint": "d711a6fe28be1bff8ca5b2d8e771e8a8987dd7b65f91eb098c414f13e83288bd",
+      "excluded": [
+        "vegan",
+        "milk"
+      ],
+      "uncertain": [],
+      "note": "Milk, butter and cream are explicit; remaining listed ingredients are potatoes, cabbage or kale, spring onions and salt/pepper.",
+      "matches": [
+        "vegetarian",
+        "pescatarian",
+        "gluten-free",
+        "eggs",
+        "peanuts",
+        "tree-nuts",
+        "soy",
+        "fish",
+        "shellfish",
+        "sesame"
+      ]
+    }
+  ]
+}

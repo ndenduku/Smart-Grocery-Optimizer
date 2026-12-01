@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}<h2>Delete {{ stored.targets.name }}?</h2>
+<p>{{ stored.targets.period|title }} · revision {{ stored.revision }}. This removes the target set and its bounds. Saved plans and nutrition evidence remain available.</p>
+{% for target in stored.targets.targets %}<p>{{ target.nutrient }}: {{ target.lower if target.lower is not none else 'no minimum' }} to {{ target.upper if target.upper is not none else 'no maximum' }} {{ target.unit }}.</p>{% endfor %}
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form method="post"><input type="hidden" name="form_token" value="{{ form_token }}"><input type="hidden" name="revision" value="{{ stored.revision }}"><input type="hidden" name="original_period" value="{{ stored.targets.period }}">
+<label><input type="checkbox" name="confirmed" value="yes" required>Delete this target set.</label><button type="submit">Delete target set</button></form>
+<p><a href="/nutrition-targets">Cancel</a></p>{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<p><a class="button" href="/open-prices">Explore observed Walmart prices</a> · Free crowdsourced data from Mountain View, California.</p>
+<h2>Store catalog</h2>
+<p>Record explicit locations, reviewed packages, and prices manually. No live store connection is used.</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<ul>{% for store in stores %}<li><a href="/catalog/stores/{{ store.id }}">{{ store.name }}</a> · {{ store.location }} · {{ store.currency }}</li>
+{% else %}<li>No stores recorded yet. <a href="#register-store">Register your first store below</a>, then add reviewed package sizes and price observations. No live prices are imported.</li>{% endfor %}</ul>
+<h3 id="register-store">Register a store location</h3>
+<p>Review before saving. Catalog records cannot be edited or deleted; corrections need a new entry.</p>
+<form class="fields" method="post" action="/catalog/stores">
+    <input type="hidden" name="form_token" value="{{ form_token }}">
+    <label for="store-name">Store name</label><input id="store-name" name="name" value="{{ values.get('name', '') }}" required>
+    <label for="store-location">Specific location or branch</label><input id="store-location" name="location" value="{{ values.get('location', '') }}" required>
+    <p>Currency: USD.</p><div><button type="submit">Register store</button></div>
+</form>
+{% endblock %}

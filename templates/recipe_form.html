@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ 'Edit' if stored else 'Create' }} recipe</h2>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+{% if not ingredients %}<p class="notice" role="status">Create canonical ingredients on the <a href="/ingredients#create-ingredient">ingredient review page</a> before adding recipe lines. You do not need to own pantry stock to record an ingredient.</p>{% endif %}
+<p>Enter ingredient amounts for the complete base yield. Use a separate ingredient for a different preparation state.</p>
+<form class="recipe-fields" method="post" action="{{ '/recipes/' ~ stored.recipe.id ~ '/edit' if stored else '/recipes' }}" data-recipe-form>
+    <input type="hidden" name="form_token" value="{{ form_token }}">
+    <div class="fields">
+        <label for="recipe-name">Recipe name</label>
+        <input id="recipe-name" name="name" value="{{ values.name }}" required>
+        <label for="base-servings">Base servings</label>
+        <input id="base-servings" name="base_servings" value="{{ values.base_servings }}" aria-describedby="serving-help" required>
+        <p id="serving-help">Use a positive decimal or fraction, such as 2.5 or 3/2.</p>
+    </div>
+    <h3>Required ingredients</h3>
+    <div data-ingredient-lines>
+    {% for line in values.lines %}
+    <fieldset class="recipe-line" data-ingredient-row>
+        <legend>Ingredient {{ loop.index }}</legend>
+        <label>Ingredient and preparation state
+            <select name="ingredient_id" required><option value="">Select an ingredient</option>
+            {% for ingredient in ingredients %}<option value="{{ ingredient.id }}" {% if line.ingredient_id == ingredient.id %}selected{% endif %}>{{ ingredient.name }} · {{ ingredient.preparation_state }} · {{ ingredient.id[:8] }}</option>{% endfor %}
+            </select>
+        </label>
+        <label>Amount<input name="amount" value="{{ line.amount }}" inputmode="decimal" maxlength="26" required></label>
+        <label>Unit<select name="unit" required><option value="">Select a unit</option>
+        {% for unit in units %}<option value="{{ unit }}" {% if line.unit == unit %}selected{% endif %}>{{ unit }}</option>{% endfor %}
+        </select></label>
+        <label>Preparation note (optional)<input name="note" value="{{ line.note }}"></label>
+        <button type="button" data-remove-line>Remove ingredient</button>
+    </fieldset>
+    {% endfor %}
+    </div>
+    <p><button type="button" data-add-line>Add ingredient</button></p>
+    <div class="fields">
+        <label for="recipe-instructions">Instructions (one step per line)</label>
+        <textarea id="recipe-instructions" name="instructions" rows="6" required>{{ values.instructions }}</textarea>
+        <label for="source-type">Recipe origin</label>
+        <select id="source-type" name="source_type" required>
+            <option value="custom" {% if values.source_type == 'custom' %}selected{% endif %}>Custom recipe</option>
+            <option value="imported" {% if values.source_type == 'imported' %}selected{% endif %}>From another source</option>
+        </select>
+        <label for="attribution">Author or source attribution</label>
+        <input id="attribution" name="attribution" value="{{ values.attribution }}" required>
+        <label for="source-reference">Source reference (required for imported recipes)</label>
+        <input id="source-reference" name="reference" value="{{ values.reference }}">
+        <label for="usage-note">Usage or sharing note (required for imported or public recipes)</label>
+        <textarea id="usage-note" name="usage_note" rows="3">{{ values.usage_note }}</textarea>
+        <label for="visibility">Visibility</label>
+        <select id="visibility" name="visibility" required>
+            <option value="private" {% if values.visibility == 'private' %}selected{% endif %}>Private</option>
+            <option value="public" {% if values.visibility == 'public' %}selected{% endif %}>Public · readable by other local profiles</option>
+        </select>
+        <div><button type="submit" {% if not ingredients %}disabled{% endif %}>Save recipe</button> <a href="{{ '/recipes/' ~ stored.recipe.id if stored else '/recipes' }}">Cancel</a></div>
+    </div>
+</form>
+<script src="{{ url_for('static', path='/recipe_form.js') }}" defer></script>
+{% endblock %}

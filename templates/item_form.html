@@ -1,7 +1,10 @@
 {% extends "base.html" %}
 {% block content %}
 <h2>{{ 'Edit' if item_id is not none else 'Add' }} pantry item</h2>
+{% if item_id is not none %}<p id="mapping-edit-help">If this item has reviewed ingredient contents, changing its name, quantity or unit clears that mapping. Review its contents again before relying on grocery calculations. Price-only and category-only changes preserve the mapping.</p>
+<p><a href="/ingredients/pantry/{{ item_id }}/review">Review ingredient contents</a> · <a href="/guide#setup">Ingredient review setup</a></p>{% endif %}
 {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+{% if not categories %}<p class="notice" role="status">No pantry categories are configured. <a href="/categories#create-category">Create your first category</a>, then return to add an item. <a href="/guide#categories">View category setup guidance</a>. Opening this form does not create categories automatically.</p>{% else %}<p><a href="/categories">Manage categories</a> · Reload this form after adding a category.</p>{% endif %}
 <form class="fields" method="post" action="{{ '/pantry/' ~ item_id ~ '/edit' if item_id is not none else '/pantry' }}">
     <label for="name">Name</label>
     <input id="name" name="name" value="{{ values.get('name', '') }}" required>
@@ -18,6 +21,6 @@
     <input id="unit" name="unit" value="{{ values.get('unit', '') }}" required>
     <label for="unit_price">Price per unit ($)</label>
     <input id="unit_price" name="unit_price" type="number" min="0" max="1000000" step="0.01" value="{{ values.get('unit_price', '') }}" required>
-    <div><button type="submit">Save item</button> <a href="/pantry">Cancel</a></div>
+    <div><button type="submit" {% if not categories %}disabled{% endif %}>Save item</button> <a href="/pantry">Cancel</a></div>
 </form>
 {% endblock %}

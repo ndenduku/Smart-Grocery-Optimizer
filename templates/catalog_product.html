@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+{% set unit = display_units[product.contents.dimension] %}
+<h2>{{ product.name }}</h2>
+<p>{{ store.name }} · {{ store.location }} · {{ product.contents.amount_in(unit) }} {{ unit }} per package</p>
+<p>Mapping source: {{ product.mapping_source }} · {{ product.mapping_note }}</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<h3>Current observation assessment</h3>
+<form class="filters" method="get">
+    <label>Maximum observation age (days)<input name="max_age_days" type="number" min="0" max="3650" step="1" value="{{ age_text }}" required></label>
+    <button type="submit">Assess latest known price</button>
+</form>
+<p>As of {{ as_of.isoformat() }} · {{ selection.state|replace('_', ' ')|title }}.
+{% if selection.record %}Newest known quote: {{ usd(selection.record.observation.price.amount_cents) }} · {{ selection.record.observation.status|title }}.{% endif %}</p>
+<p>Verified is a declared observation status, not an independent check by this app. Stale, expired, or ambiguous observations do not yield a usable estimate.</p>
+<h3>Price history</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Product price history table"><table>
+    <thead><tr><th>Package price</th><th>Declared status</th><th>Source</th><th>Observed</th><th>Recorded</th><th>Stored</th><th>Valid until</th></tr></thead>
+    <tbody>{% for record in history %}{% set quote = record.observation %}<tr>
+        <td>{{ usd(quote.price.amount_cents) }}</td><td>{{ quote.status|title }}</td><td>{{ quote.source }} · {{ quote.source_reference }}</td>
+        <td>{{ quote.observed_at.isoformat() }}</td><td>{{ quote.recorded_at.isoformat() }}</td><td>{{ record.stored_at.isoformat() }}</td><td>{{ quote.valid_until.isoformat() if quote.valid_until else 'Not specified' }}</td>
+    </tr>{% else %}<tr><td colspan="7">No price observations recorded.</td></tr>{% endfor %}</tbody>
+</table></div>
+<h3>Append a price observation</h3>
+<p>Enter the unconditional regular price of one whole package before tax. This does not record promotions, loyalty eligibility, fees, or stock availability. Existing observations remain unchanged.</p>
+<form class="fields" method="post" action="/catalog/stores/{{ store.id }}/products/{{ product.id }}/prices">
+    <input type="hidden" name="form_token" value="{{ form_token }}">
+    <label for="package-price">Package price (USD)</label><input id="package-price" name="price" inputmode="decimal" value="{{ values.get('price', '') }}" required>
+    <label for="price-status">Declared status</label><select id="price-status" name="status" required>
+        <option value="estimated" {% if values.get('status', 'estimated') == 'estimated' %}selected{% endif %}>Estimated</option>
+        <option value="verified" {% if values.get('status') == 'verified' %}selected{% endif %}>Observed · user-verified</option>
+    </select>
+    <label for="price-source">Source</label><input id="price-source" name="source" value="{{ values.get('source', '') }}" required>
+    <label for="price-reference">Source reference</label><input id="price-reference" name="source_reference" value="{{ values.get('source_reference', '') }}" required>
+    <label for="observed-time">Observed or estimated at (ISO timestamp with offset)</label><input id="observed-time" name="observed_at" value="{{ values.get('observed_at', '') }}" placeholder="YYYY-MM-DDTHH:MM:SS+00:00" required>
+    <label for="valid-until">Valid until (optional ISO timestamp with offset)</label><input id="valid-until" name="valid_until" value="{{ values.get('valid_until', '') }}">
+    <label class="confirmation"><input type="checkbox" name="confirmed" value="yes" required> I reviewed the whole-package pre-tax price, source, and declared status.</label>
+    <div><button type="submit">Append observation</button></div>
+</form>
+<p><a href="/catalog/stores/{{ store.id }}">Back to store</a></p>
+{% endblock %}

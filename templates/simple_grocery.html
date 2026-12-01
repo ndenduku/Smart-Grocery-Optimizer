@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Simple grocery list · Smart Grocery Optimizer{% endblock %}
+{% block content %}
+<h2>Simple grocery list</h2>
+<p><strong>Walmart — Mountain View, California</strong> · {{ store.location }} · <a href="/stores">Shopping store</a></p>
+<p class="notice">Choose from products with eligible Open Prices observations. This is a partial crowdsourced catalog, not Walmart’s full inventory or confirmed availability. Dates and package details need review; totals are estimates, not checkout guarantees.</p>
+<p>Source: <a href="https://prices.openfoodfacts.org">Open Prices / Open Food Facts</a> · <a href="https://openfoodfacts.github.io/open-prices/guides/data/">ODbL license</a>. No recipe or pantry setup is needed to build this list.</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+{% if total is not none %}
+<section class="simple-grocery-list" aria-labelledby="list-heading">
+<h3 id="list-heading">Your grocery list</h3>
+<p>Walmart — 600 Showers Drive, Mountain View, California. Based on dated Open Prices observations, not live checkout prices.</p>
+<p>Source: Open Prices / Open Food Facts · ODbL · partial crowdsourced coverage. <a href="https://prices.openfoodfacts.org">prices.openfoodfacts.org</a></p>
+<p id="simple-summary-state" class="screen-only" role="status">Calculated for the selected quantities and price-age limit below.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Selected grocery list"><table><thead><tr><th>Item</th><th>Quantity</th><th>Observed unit price</th><th>Line estimate</th><th>Observed date</th></tr></thead><tbody>
+{% for line in lines %}<tr><td><label><input type="checkbox">{{ line.product.observation.name }}</label><small>{{ line.product.observation.package_label }}</small></td><td>{{ line.quantity }}</td><td>{{ usd(line.product.observation.cents) }}</td><td>{{ usd(line.cents) }}</td><td>{{ line.product.observation.observed_date }}</td></tr>{% endfor %}
+</tbody></table></div>
+<dl class="stats"><div><dt>Selected products</dt><dd>{{ lines|length }}</dd></div><div><dt>Estimated item subtotal</dt><dd>{{ usd(total) }}</dd></div></dl>
+<p>USD · quantity counts quoted products/packs, not weight. No additional tax, deposits, shipping or fees are added; promotions and stock availability are not calculated. Source prices are not independently verified as pre-tax; check their evidence. Tick marks are temporary and do not record purchases.</p>
+<button type="button" class="screen-only" id="print-simple-list">Print grocery list</button>
+</section>
+{% endif %}
+<div class="screen-only catalog-picker">
+<h3>Browse observed products</h3>
+<form method="post"><input type="hidden" name="action" value="refresh"><input type="hidden" name="form_token" value="{{ refresh_token }}"><button type="submit">Fetch observed product catalog</button></form>
+<p>Fetches up to ten pages of 100 observations on request, with a 15-minute in-memory cache. It groups the latest eligible observations by barcode. It does not import prices into your database or refresh in the background.</p>
+{% if catalog %}
+<p>{{ catalog.products|length }} product(s) from {{ catalog.observations }} observation(s); {{ catalog.excluded }} invalid, duplicate or unsupported records excluded. Fetched {{ catalog.fetched_date }}.</p>
+{% if catalog.truncated %}<p class="notice">The safety limit was reached. This is an incomplete source catalog; additional products may exist.</p>{% endif %}
+<label for="product-search">Search names, package labels or barcodes</label><input id="product-search" type="search" placeholder="For example, rice or beans">
+<p id="list-memory-status" role="status">Product selections can be remembered in this browser; prices are recalculated from the current source cache. Lists are not saved in the app database.</p>
+<form method="post" id="simple-list-form" data-storage-scope="{{ storage_scope }}" data-submitted="{{ 'yes' if submitted else 'no' }}">
+<input type="hidden" name="form_token" value="{{ list_token }}">
+<label>Maximum observation age (days)<input name="max_age_days" type="number" min="0" max="3650" value="{{ age_text }}" required></label>
+<button type="submit" name="action" value="policy">Apply age limit</button>
+<p>The visible default is 30 days for this list only. Change it explicitly if needed. Older or conflicting prices cannot be selected; the planner’s separate price policy is unchanged.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Observed products to select"><table><thead><tr><th>Select product</th><th>Package / barcode</th><th>Observed price</th><th>Date / age</th><th>Quantity</th></tr></thead><tbody>
+{% for row in rows %}{% set item = row.product.observation %}<tr data-product-row data-search="{{ (item.name ~ ' ' ~ item.package_label ~ ' ' ~ item.barcode)|lower }}">
+<td><label><input type="checkbox" name="product_id" value="{{ item.barcode }}" {% if row.selected %}checked{% endif %} {% if row.blocked %}disabled{% endif %}>{{ item.name }}</label><a href="{{ item.reference }}">Source observation</a>{% if row.product.conflicting %}<p>Conflicting latest prices — excluded</p>{% elif row.blocked %}<p>Outside selected price-age limit — excluded</p>{% endif %}</td>
+<td>{{ item.package_label }}<br>{{ item.barcode }}</td><td>{{ 'Unknown — conflicting' if row.product.conflicting else usd(item.cents) }}</td><td>{{ item.observed_date }}<br>{{ row.age }} day(s) old</td>
+<td><label>Quantity for {{ item.name }}<input type="number" name="qty_{{ item.barcode }}" min="1" max="99" step="1" value="{{ row.quantity }}" {% if row.blocked %}disabled{% endif %}></label></td></tr>
+{% else %}<tr><td colspan="5">No supported products returned. Manual catalog entry remains available.</td></tr>{% endfor %}
+</tbody></table></div>
+<button type="submit" name="action" value="calculate">Calculate grocery list</button>
+<button type="button" id="clear-simple-list">Clear product selections</button>
+</form>
+{% else %}<p>No current catalog cache. Fetch products to start or restore your browser’s selections.</p>{% endif %}
+</div>
+<script src="{{ url_for('static', path='/simple_grocery.js') }}" defer></script>
+{% endblock %}

@@ -1,15 +1,62 @@
 from decimal import Decimal, InvalidOperation
+from datetime import datetime, timezone
 from pathlib import Path
+import os
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 import database
+from ingredient_routes import create_ingredient_router
+from recipe_routes import create_recipe_router
+from meal_plan_routes import create_meal_plan_router
+from catalog_routes import create_catalog_router
+from shopping_routes import create_shopping_router
+from nutrition_routes import create_nutrition_router
+from target_routes import create_target_router
+from dietary_routes import create_dietary_router
+from planner_routes import create_planner_router
+from category_routes import create_category_router
+from open_prices import OpenPricesClient
+from open_prices_routes import create_open_prices_router
+from recipe_library_routes import create_recipe_library_router
+from store_routes import create_store_router
+from shopping_store import selected_store_id
+from open_prices import STORE as SUPPORTED_STORE
+from simple_grocery import ProductCatalogClient
+from simple_grocery_routes import create_simple_grocery_router
+from recommendation_routes import create_recommendation_router
 
 BASE_DIR = Path(__file__).resolve().parent
-app = FastAPI(title="Budget & Pantry")
+app = FastAPI(title="Smart Grocery Optimizer")
+# Evidence ingestion and current price/nutrition previews share this UTC clock.
+app.state.clock = lambda: datetime.now(timezone.utc)
+app.state.open_prices_client = OpenPricesClient()
+app.state.product_catalog_client = ProductCatalogClient()
 app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
 templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
+shopping_actor = os.environ.get('SMART_GROCERY_OWNER_ID', '').strip()
+# Header preference lookup stays database-independent, including on the help page.
+templates.env.globals['shopping_store'] = lambda request: (
+    SUPPORTED_STORE if selected_store_id(request, database, shopping_actor) else None)
+app.include_router(create_store_router(database, templates, clock=lambda: app.state.clock()))
+app.include_router(create_simple_grocery_router(database, templates, client=app.state.product_catalog_client,
+                                              clock=lambda: app.state.clock()))
+app.include_router(create_category_router(database, templates))
+# New review pages are isolated from the legacy pantry routes and never migrate data.
+app.include_router(create_ingredient_router(database, templates))
+app.include_router(create_recipe_router(database, templates))
+app.include_router(create_recipe_library_router(database, templates))
+app.include_router(create_recommendation_router(database, templates))
+app.include_router(create_meal_plan_router(database, templates))
+app.include_router(create_catalog_router(database, templates, clock=lambda: app.state.clock()))
+app.include_router(create_open_prices_router(database, templates, client=app.state.open_prices_client,
+                                            clock=lambda: app.state.clock()))
+app.include_router(create_shopping_router(database, templates, clock=lambda: app.state.clock()))
+app.include_router(create_nutrition_router(database, templates, clock=lambda: app.state.clock()))
+app.include_router(create_target_router(database, templates, clock=lambda: app.state.clock()))
+app.include_router(create_dietary_router(database, templates, clock=lambda: app.state.clock()))
+app.include_router(create_planner_router(database, templates, clock=lambda: app.state.clock()))
 
 
 def money(cents):
@@ -17,6 +64,12 @@ def money(cents):
 
 
 templates.env.filters["money"] = money
+
+
+@app.get('/guide')
+def getting_started(request: Request):
+    """Keep workflow/setup guidance available without opening a database."""
+    return templates.TemplateResponse(request=request, name='guide.html', context={})
 
 
 def price_cents(value):
@@ -79,8 +132,12 @@ def read_root():
 
 @app.get("/pantry")
 def pantry(request: Request):
+    # Reflect the mapping trigger's current state after a redirect or later reload,
+    # rather than trusting a browser-supplied "saved" message or stale form state.
+    items, reviewed_ids = database.pantry_overview()
     return templates.TemplateResponse(request=request, name="pantry.html",
-                                      context={"items": database.list_items()})
+        context={"items": items, "reviewed_ids": reviewed_ids,
+            "needs_review_count": sum(item['id'] not in reviewed_ids for item in items) if reviewed_ids is not None else 0})
 
 
 @app.get("/pantry/new")

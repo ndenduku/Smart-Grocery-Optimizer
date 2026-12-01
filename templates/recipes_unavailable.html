@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Recipes need setup</h2>
+{% if reason == 'owner' %}
+<p role="status">A local recipe profile must be configured before using these pages.</p>
+{% else %}
+<p role="status">An approved database upgrade is needed before using recipe pages.</p>
+{% endif %}
+<p>No upgrade or profile creation has been run automatically. Your pantry and reports remain available.</p>
+{% include "setup_link.html" %}
+<p><a class="button" href="/pantry">Return to pantry</a></p>
+{% endblock %}

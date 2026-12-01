@@ -1,0 +1,261 @@
+{
+  "version": 1,
+  "source_sha256": "41fdc0572b7272ca557d2df22a0fac1cc1f18146e97ebd2c8258c395daf87d8a",
+  "notes": "Project-curated starter adaptations; masses for sugar, salt, miso and wakame are explicit recipe choices, not certified conversions from source spoon measures. Oil uses an explicitly chosen 15 ml metric tablespoon convention. Proportional scaling; source macros do not validate adaptations.",
+  "recipes": [
+    {
+      "slug": "chapati-kenyan",
+      "name": "Kenyan chapati",
+      "lines": [
+        {
+          "name": "Plain wheat flour",
+          "preparation_state": "dry",
+          "amount": "600",
+          "unit": "g",
+          "review_note": "Project-curated starter line 1: Plain wheat flour, dry; explicit base-yield amount 600 g. Source: 600 g; this is a declared recipe adaptation, not an independently measured conversion. Verify against the ingredients you use."
+        },
+        {
+          "name": "Water",
+          "preparation_state": "liquid",
+          "amount": "350",
+          "unit": "ml",
+          "review_note": "Project-curated starter line 2: Water, liquid; explicit base-yield amount 350 ml. Source: 350 ml; this is a declared recipe adaptation, not an independently measured conversion. Verify against the ingredients you use."
+        },
+        {
+          "name": "Vegetable oil",
+          "preparation_state": "liquid",
+          "amount": "150",
+          "unit": "ml",
+          "review_note": "Project-curated starter line 3: Vegetable oil, liquid; explicit base-yield amount 150 ml. Source: 150 ml; this is a declared recipe adaptation, not an independently measured conversion. Verify against the ingredients you use."
+        },
+        {
+          "name": "White sugar",
+          "preparation_state": "granulated",
+          "amount": "12",
+          "unit": "g",
+          "review_note": "Project-curated starter line 4: White sugar, granulated; explicit base-yield amount 12 g. Source: 1 tbsp; this is a declared recipe adaptation, not an independently measured conversion. Verify against the ingredients you use."
+        },
+        {
+          "name": "Fine table salt",
+          "preparation_state": "dry",
+          "amount": "9",
+          "unit": "g",
+          "review_note": "Project-curated starter line 5: Fine table salt, dry; explicit base-yield amount 9 g. Source: 1.5 tsp; this is a declared recipe adaptation, not an independently measured conversion. Verify against the ingredients you use."
+        }
+      ]
+    },
+    {
+      "slug": "arroz-con-coco",
+      "name": "Coconut rice",
+      "lines": [
+        {
+          "name": "Long-grain rice",
+          "preparation_state": "dry",
+          "amount": "500",
+          "unit": "g",
+          "review_note": "Project-curated starter line 1: Long-grain rice, dry; explicit base-yield amount 500 g. Source: 500 g; this is a declared recipe adaptation, not an independently measured conversion. Verify against the ingredients you use."
+        },
+        {
+          "name": "Full-fat coconut milk",
+          "preparation_state": "liquid",
+          "amount": "800",
+          "unit": "ml",
+          "review_note": "Project-curated starter line 2: Full-fat coconut milk, liquid; explicit base-yield amount 800 ml. Source: 800 ml; this is a declared recipe adaptation, not an independently measured conversion. Verify against the ingredients you use."
+        },
+        {
+          "name": "Water",
+          "preparation_state": "liquid",
+          "amount": "400",
+          "unit": "ml",
+          "review_note": "Project-curated starter line 3: Water, liquid; explicit base-yield amount 400 ml. Source: 400 ml; this is a declared recipe adaptation, not an independently measured conversion. Verify against the ingredients you use."
+        },
+        {
+          "name": "White sugar",
+          "preparation_state": "granulated",
+          "amount": "25",
+          "unit": "g",
+          "review_note": "Project-curated starter line 4: White sugar, granulated; explicit base-yield amount 25 g. Source: 2 tbsp; this is a declared recipe adaptation, not an independently measured conversion. Verify against the ingredients you use."
+        },
+        {
+          "name": "Raisins",
+          "preparation_state": "dried",
+          "amount": "80",
+          "unit": "g",
+          "review_note": "Project-curated starter line 5: Raisins, dried; explicit base-yield amount 80 g. Source: 80 g; this is a declared recipe adaptation, not an independently measured conversion. Verify against the ingredients you use."
+        },
+        {
+          "name": "Fine table salt",
+          "preparation_state": "dry",
+          "amount": "9",
+          "unit": "g",
+          "review_note": "Project-curated starter line 6: Fine table salt, dry; explicit base-yield amount 9 g. Source: 1.5 tsp; this is a declared recipe adaptation, not an independently measured conversion. Verify against the ingredients you use."
+        }
+      ]
+    },
+    {
+      "slug": "cachapas",
+      "name": "Cachapas",
+      "lines": [
+        {
+          "name": "Sweetcorn kernels",
+          "preparation_state": "raw",
+          "amount": "800",
+          "unit": "g",
+          "review_note": "Project-curated starter line 1: Sweetcorn kernels, raw; explicit base-yield amount 800 g. Source: 800 g; this is a declared recipe adaptation, not an independently measured conversion. Verify against the ingredients you use."
+        },
+        {
+          "name": "Queso fresco",
+          "preparation_state": "ready to eat",
+          "amount": "300",
+          "unit": "g",
+          "review_note": "Project-curated starter line 2: Queso fresco, ready to eat; explicit base-yield amount 300 g. Source: 300 g; this is a declared recipe adaptation, not an independently measured conversion. Verify against the ingredients you use."
+        },
+        {
+          "name": "Whole milk",
+          "preparation_state": "liquid",
+          "amount": "80",
+          "unit": "ml",
+          "review_note": "Project-curated starter line 3: Whole milk, liquid; explicit base-yield amount 80 ml. Source: 80 ml; this is a declared recipe adaptation, not an independently measured conversion. Verify against the ingredients you use."
+        },
+        {
+          "name": "White sugar",
+          "preparation_state": "granulated",
+          "amount": "12",
+          "unit": "g",
+          "review_note": "Project-curated starter line 4: White sugar, granulated; explicit base-yield amount 12 g. Source: 1 tbsp; this is a declared recipe adaptation, not an independently measured conversion. Verify against the ingredients you use."
+        },
+        {
+          "name": "Butter",
+          "preparation_state": "ready to use",
+          "amount": "50",
+          "unit": "g",
+          "review_note": "Project-curated starter line 5: Butter, ready to use; explicit base-yield amount 50 g. Source: 50 g; this is a declared recipe adaptation, not an independently measured conversion. Verify against the ingredients you use."
+        },
+        {
+          "name": "Fine table salt",
+          "preparation_state": "dry",
+          "amount": "6",
+          "unit": "g",
+          "review_note": "Project-curated starter line 6: Fine table salt, dry; explicit base-yield amount 6 g. Source: 1 tsp; this is a declared recipe adaptation, not an independently measured conversion. Verify against the ingredients you use."
+        }
+      ]
+    },
+    {
+      "slug": "miso-soup",
+      "name": "Miso soup",
+      "lines": [
+        {
+          "name": "Water",
+          "preparation_state": "liquid",
+          "amount": "800",
+          "unit": "ml",
+          "review_note": "Project-curated starter line 1: Water, liquid; explicit base-yield amount 800 ml. Source: 800 ml; this is a declared recipe adaptation, not an independently measured conversion. Verify against the ingredients you use."
+        },
+        {
+          "name": "Kombu",
+          "preparation_state": "dried",
+          "amount": "10",
+          "unit": "g",
+          "review_note": "Project-curated starter line 2: Kombu, dried; explicit base-yield amount 10 g. Source: 10 g; this is a declared recipe adaptation, not an independently measured conversion. Verify against the ingredients you use."
+        },
+        {
+          "name": "Bonito flakes",
+          "preparation_state": "dried",
+          "amount": "15",
+          "unit": "g",
+          "review_note": "Project-curated starter line 3: Bonito flakes, dried; explicit base-yield amount 15 g. Source: 15 g; this is a declared recipe adaptation, not an independently measured conversion. Verify against the ingredients you use."
+        },
+        {
+          "name": "Miso paste",
+          "preparation_state": "ready to use",
+          "amount": "60",
+          "unit": "g",
+          "review_note": "Project-curated starter line 4: Miso paste, ready to use; explicit base-yield amount 60 g. Source: 4 tbsp; this is a declared recipe adaptation, not an independently measured conversion. Verify against the ingredients you use."
+        },
+        {
+          "name": "Firm tofu",
+          "preparation_state": "drained",
+          "amount": "200",
+          "unit": "g",
+          "review_note": "Project-curated starter line 5: Firm tofu, drained; explicit base-yield amount 200 g. Source: 200 g; this is a declared recipe adaptation, not an independently measured conversion. Verify against the ingredients you use."
+        },
+        {
+          "name": "Wakame",
+          "preparation_state": "dried",
+          "amount": "2",
+          "unit": "g",
+          "review_note": "Project-curated starter line 6: Wakame, dried; explicit base-yield amount 2 g. Source: 1 tbsp; this is a declared recipe adaptation, not an independently measured conversion. Verify against the ingredients you use."
+        },
+        {
+          "name": "Spring onion",
+          "preparation_state": "raw whole",
+          "amount": "2",
+          "unit": "each",
+          "review_note": "Project-curated starter line 7: Spring onion, raw whole; explicit base-yield amount 2 each. Source: 2 piece; this is a declared recipe adaptation, not an independently measured conversion. Verify against the ingredients you use."
+        }
+      ]
+    },
+    {
+      "slug": "pizza-margherita",
+      "name": "Pizza margherita",
+      "lines": [
+        {
+          "name": "Type 00 wheat flour",
+          "preparation_state": "dry",
+          "amount": "500",
+          "unit": "g",
+          "review_note": "Project-curated starter line 1: Type 00 wheat flour, dry; explicit base-yield amount 500 g. Source: 500 g; this is a declared recipe adaptation, not an independently measured conversion. Verify against the ingredients you use."
+        },
+        {
+          "name": "Water",
+          "preparation_state": "liquid",
+          "amount": "325",
+          "unit": "ml",
+          "review_note": "Project-curated starter line 2: Water, liquid; explicit base-yield amount 325 ml. Source: 325 ml; this is a declared recipe adaptation, not an independently measured conversion. Verify against the ingredients you use."
+        },
+        {
+          "name": "Fresh yeast",
+          "preparation_state": "fresh",
+          "amount": "1",
+          "unit": "g",
+          "review_note": "Project-curated starter line 3: Fresh yeast, fresh; explicit base-yield amount 1 g. Source: 1 g; this is a declared recipe adaptation, not an independently measured conversion. Verify against the ingredients you use."
+        },
+        {
+          "name": "Fine table salt",
+          "preparation_state": "dry",
+          "amount": "12",
+          "unit": "g",
+          "review_note": "Project-curated starter line 4: Fine table salt, dry; explicit base-yield amount 12 g. Source: 12 g; this is a declared recipe adaptation, not an independently measured conversion. Verify against the ingredients you use."
+        },
+        {
+          "name": "San Marzano tomatoes",
+          "preparation_state": "canned",
+          "amount": "400",
+          "unit": "g",
+          "review_note": "Project-curated starter line 5: San Marzano tomatoes, canned; explicit base-yield amount 400 g. Source: 400 g; this is a declared recipe adaptation, not an independently measured conversion. Verify against the ingredients you use."
+        },
+        {
+          "name": "Fior di latte mozzarella",
+          "preparation_state": "drained",
+          "amount": "300",
+          "unit": "g",
+          "review_note": "Project-curated starter line 6: Fior di latte mozzarella, drained; explicit base-yield amount 300 g. Source: 300 g; this is a declared recipe adaptation, not an independently measured conversion. Verify against the ingredients you use."
+        },
+        {
+          "name": "Basil leaves",
+          "preparation_state": "raw",
+          "amount": "20",
+          "unit": "g",
+          "review_note": "Project-curated starter line 7: Basil leaves, raw; explicit base-yield amount 20 g. Source: 20 g; this is a declared recipe adaptation, not an independently measured conversion. Verify against the ingredients you use."
+        },
+        {
+          "name": "Olive oil",
+          "preparation_state": "liquid",
+          "amount": "60",
+          "unit": "ml",
+          "review_note": "Project-curated starter line 8: Olive oil, liquid; explicit base-yield amount 60 ml. Source: 4 tbsp; this is a declared recipe adaptation, not an independently measured conversion. Verify against the ingredients you use."
+        }
+      ]
+    }
+  ]
+}

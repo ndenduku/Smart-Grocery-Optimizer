@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Delete {{ stored.recipe.name }}?</h2>
+<p>This removes the recipe and its ingredient and instruction lines. Pantry stock stays unchanged.</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form class="fields" method="post" action="/recipes/{{ stored.recipe.id }}/delete">
+    <input type="hidden" name="form_token" value="{{ form_token }}">
+    <label class="confirmation"><input type="checkbox" name="confirmed" value="yes" required> Delete this recipe.</label>
+    <div><button class="danger" type="submit">Delete recipe</button> <a href="/recipes/{{ stored.recipe.id }}">Cancel</a></div>
+</form>
+{% endblock %}

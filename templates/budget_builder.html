@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Plan meals within my budget</h2>
+<p>Choose how many people and days to cover. We will suggest recipes from your selection and combine their ingredients into a grocery list, using reviewed pantry stock and whole packages at your store.</p>
+<p>This is the recipe-based builder. An essentials-only basket is not available yet. Suggestions cover the meals you request; they are not a nutritionally complete diet.</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form method="get" action="/budget-builder">
+<label>Shopping store<select name="store_id" required><option value="">Choose a store</option>{% for store in options.stores %}<option value="{{ store.id }}" {% if options.store_id == store.id %}selected{% endif %}>{{ store.name }} · {{ store.location }}</option>{% endfor %}</select></label>
+<button type="submit" {% if not options.stores %}disabled{% endif %}>Use this store</button>
+</form>
+{% if not options.stores %}<p class="notice">First <a href="/stores">select Mountain View Walmart</a> to register the supported store.</p>{% endif %}
+{% if options.store_id %}
+{% if missing_packages %}
+<details open><summary>Ingredient pricing setup needed</summary>
+<p>Observed Walmart products on the <a href="/grocery-list">simple grocery list</a> do not automatically match recipe ingredients. Each ingredient needs a reviewed package amount and a usable price unless your reviewed pantry stock covers it. Missing costs never count as free.</p>
+<p><a href="/catalog/stores/{{ options.store_id|urlencode }}">Review ingredient packages</a>, then <a href="/open-prices">import matching observed prices</a>. You can still request a preview; recipes that cannot be priced will have an explanation.</p>
+<ul>{% for identity in missing_packages %}<li>{{ identities[identity].name }} · {{ identities[identity].preparation_state }}</li>{% endfor %}</ul>
+</details>
+{% endif %}
+{% if not options.recipes %}<p class="notice">Your catalog has no available recipes. <a href="/recipe-library">Import a recipe</a> or <a href="/recipes/new">create one</a> first.</p>{% endif %}
+<form method="post" action="/budget-builder">
+<input type="hidden" name="planning_scope" value="{{ planning_scope }}">
+<input type="hidden" name="form_token" value="{{ form_token }}">
+<fieldset><legend>Your budget and meals</legend>
+<label>Budget for new package purchases (USD)<input name="budget" inputmode="decimal" placeholder="e.g. 50.00" value="{{ value('budget') }}" required></label>
+<p>Estimated item costs only. No additional tax, deposits, shipping or fees are calculated. Source amounts may already include tax; the estimate is not a checkout guarantee.</p>
+<label>Week starting Monday<input type="date" name="week_start" value="{{ value('week_start', monday|string) }}" required></label>
+<label>People (one recipe serving each per meal)<input type="number" name="people" min="1" max="12" value="{{ value('people', '1') }}" required></label>
+<label>Days starting Monday<input type="number" name="days" min="1" max="7" value="{{ value('days', '7') }}" required></label>
+<p>Meals to suggest each day:</p>
+{% for meal in ['breakfast', 'lunch', 'dinner', 'snack'] %}<label><input type="checkbox" name="meal_type" value="{{ meal }}" {% if chosen('meal_type', meal, meal == 'dinner') %}checked{% endif %}>{{ meal|title }}</label>{% endfor %}
+<label>Maximum appearances of each recipe (optional, 1–28)<input type="number" name="repeat_cap" min="1" max="28" value="{{ value('repeat_cap') }}"></label>
+<p>Leave blank to allow repeats. For variety, set a cap; too few candidate recipes may leave meals unfilled.</p>
+</fieldset>
+<fieldset><legend>Recipes we may suggest</legend>
+<p>Uncheck recipes you do not want. Selected recipes are eligible for every requested meal type; choose candidates suitable for those meals. Up to 100 recipes are supported.</p>
+{% for stored in options.recipes %}<label><input type="checkbox" name="recipe_id" value="{{ stored.recipe.id }}" {% if chosen('recipe_id', stored.recipe.id, true) %}checked{% endif %}>{{ stored.recipe.name }} · base yield {{ stored.recipe.base_servings }} servings · <a href="/recipes/{{ stored.recipe.id|urlencode }}">View recipe</a></label>{% endfor %}
+</fieldset>
+<fieldset><legend>Price policy</legend>
+<label>Maximum price age (days)<input type="number" name="max_age_days" min="0" max="3650" value="{{ value('max_age_days', '30') }}" required></label>
+<label>Allow estimated prices<select name="allow_estimated" required><option value="">Choose a policy</option><option value="yes" {% if value('allow_estimated') == 'yes' %}selected{% endif %}>Allow estimated and verified prices</option><option value="no" {% if value('allow_estimated') == 'no' %}selected{% endif %}>Verified prices only</option></select></label>
+<p>Open Prices observations are estimates. Old, unknown or conflicting prices cannot support a within-budget result.</p>
+</fieldset>
+<details open><summary>Choose ingredient packages at this store</summary>
+<p>Choose one reviewed package for each ingredient you may buy. The builder buys whole packages, shares ingredients across meals, and subtracts reviewed pantry quantities once. It compares recipes using these package choices; it does not search other package sizes.</p>
+{% for identity, products in packages.items() %}<label>{{ identities[identity].name }} · {{ identities[identity].preparation_state }}<select name="product_{{ identity }}"><option value="">No package selected</option>{% for product in products %}<option value="{{ product.id }}" {% if value('product_' ~ identity) == product.id %}selected{% endif %}>{{ product.name }} · {{ basis(product.contents) }}</option>{% endfor %}</select></label>{% else %}<p>No ingredient packages are registered yet. <a href="/catalog/stores/{{ options.store_id|urlencode }}">Add reviewed packages and prices</a>. Only pantry-covered recipes can currently produce a complete cost estimate.</p>{% endfor %}
+</details>
+<details><summary>Optional dietary and nutrition constraints</summary>
+<label>Ingredient profile<select name="profile_id"><option value="">No ingredient profile</option>{% for stored in options.profiles %}<option value="{{ stored.profile.id }}" {% if value('profile_id') == stored.profile.id %}selected{% endif %}>{{ stored.profile.name }}</option>{% endfor %}</select></label>
+<label>Hard nutrition bounds<select name="target_set_id"><option value="">No nutrition constraints</option>{% for stored in options.targets %}<option value="{{ stored.targets.id }}" {% if value('target_set_id') == stored.targets.id %}selected{% endif %}>{{ stored.targets.name }} · {{ stored.targets.period }}</option>{% endfor %}</select></label>
+<p>These choices are enforced without relaxing restrictions. Missing review or nutrition evidence can prevent a proposal. Recipe-source macros are reference-only. Nutrition bounds cover the total requested food, not each person's full intake.</p>
+</details>
+<label><input type="checkbox" name="confirmed" value="yes" required {% if value('confirmed') == 'yes' %}checked{% endif %}>I reviewed the requested meals, budget, package choices, price policy and optional constraints.</label>
+<button type="submit" {% if not options.recipes %}disabled{% endif %}>Suggest meals and grocery list</button>
+</form>
+<p>The greedy planner prefers the lowest additional package cost. It can miss a workable combination and does not guarantee the cheapest plan. Previewing saves no plan and changes no pantry stock. Use the <a href="/planner?store_id={{ options.store_id|urlencode }}">advanced planner</a> for individual meal choices and locks.</p>
+{% endif %}
+{% endblock %}

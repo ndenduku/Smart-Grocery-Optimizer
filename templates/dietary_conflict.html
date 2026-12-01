@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}<h2>Ingredient review or profile needs attention</h2>
+<p class="error" role="alert">{{ error }}</p>
+{% if notes %}<p>Your submitted review note (not saved): {{ notes }}</p>{% endif %}
+<p><a href="{{ back }}">Reload and review current details</a></p>{% endblock %}

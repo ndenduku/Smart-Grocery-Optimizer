@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ stored.recipe.name }}</h2>
+<p>Base yield: <strong>{{ stored.recipe.base_servings }} servings</strong> · {{ stored.recipe.visibility|title }}</p>
+{% if owned %}<p><a href="/recipes/{{ stored.recipe.id }}/edit">Edit recipe</a> · <a href="/recipes/{{ stored.recipe.id }}/delete">Delete recipe</a></p>
+{% else %}<p>This public recipe is read only for your local profile.</p>{% endif %}
+<h3>Ingredients for the base yield</h3>
+<ul>{% for line in base_lines %}<li>
+    {{ line.amount }} {{ line.unit }} {{ ingredient_names[line.ingredient_id].name }}
+    · {{ ingredient_names[line.ingredient_id].preparation_state }}{% if line.note %} · {{ line.note }}{% endif %}
+</li>{% endfor %}</ul>
+<h3>Instructions</h3>
+<ol>{% for step in stored.recipe.instructions %}<li>{{ step }}</li>{% endfor %}</ol>
+<h3>Preview servings</h3>
+<p><a href="/recipes/{{ stored.recipe.id }}/ingredient-review">Review ingredient coverage</a> · <a href="/recipes/{{ stored.recipe.id }}/dietary">Assess an ingredient profile</a></p>
+<p><a href="/recipes/{{ stored.recipe.id }}/nutrition">Preview nutrition with reviewed sources</a></p>
+<form class="filters" method="get" action="/recipes/{{ stored.recipe.id }}/preview">
+    <label>Requested servings<input name="servings" value="{{ servings }}" required></label>
+    <button type="submit">Preview ingredient amounts</button>
+</form>
+<p>This preview changes no recipe or pantry quantities. Compatible shared ingredient lines are combined.</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+{% if requirements %}
+<h4>Required for {{ servings }} servings</h4>
+<ul>{% for row in requirements %}<li>{{ row.amount }} {{ row.unit }} {{ ingredient_names[row.ingredient_id].name }} · {{ ingredient_names[row.ingredient_id].preparation_state }}</li>{% endfor %}</ul>
+{% endif %}
+<h3>Source</h3>
+{% if library_slug %}<p><a href="/recipe-library/{{ library_slug }}">View original source recipe and reported macros</a>. These estimates describe the original source, not verified nutrition for this local adaptation. For current calculations, use reviewed ingredient nutrition sources.</p>{% endif %}
+<p>{{ stored.recipe.provenance.attribution }} · {{ stored.recipe.provenance.source_type|title }}</p>
+{% if stored.recipe.provenance.reference %}<p>Reference: {{ stored.recipe.provenance.reference }}</p>{% endif %}
+{% if stored.recipe.provenance.usage_note %}<p>{{ stored.recipe.provenance.usage_note }}</p>{% endif %}
+<p><a href="/recipes">Back to recipes</a></p>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}<h2>{{ 'Edit' if identity else 'Create' }} nutrition target set</h2>
+<p>Enter your bounds for all scheduled food at saved serving quantities. This is not a per-person allocation. Daily and weekly bounds are never converted automatically.</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form method="post" action="{{ '/nutrition-targets/' ~ identity ~ '/edit' if identity else '/nutrition-targets' }}">
+<input type="hidden" name="form_token" value="{{ form_token }}"><input type="hidden" name="revision" value="{{ revision }}"><input type="hidden" name="original_period" value="{{ original_period }}">
+<label>Name<input name="name" value="{{ values.get('name', '') }}" required></label>
+<label>Period<select name="period" required><option value="">Choose explicitly</option>{% for period in ['daily', 'weekly'] %}<option value="{{ period }}" {% if values.get('period') == period %}selected{% endif %}>{{ period|title }}</option>{% endfor %}</select></label>
+<p>Inclusive minimum and maximum. Leave both blank to omit a nutrient. Zero is an explicit bound. Decimals and exact fractions are supported.</p>
+{% for field, unit in fields.items() %}<fieldset><legend>{{ field }} ({{ unit }})</legend>
+<label>Minimum<input name="{{ field }}_lower" value="{{ values.get(field ~ '_lower', '') }}"></label>
+<label>Maximum<input name="{{ field }}_upper" value="{{ values.get(field ~ '_upper', '') }}"></label></fieldset>{% endfor %}
+<label><input type="checkbox" name="confirmed" value="yes" required>I reviewed these user-entered bounds and their period for all scheduled food.</label>
+<button type="submit">Save target set</button></form><p><a href="/nutrition-targets">Back to target sets</a></p>{% endblock %}

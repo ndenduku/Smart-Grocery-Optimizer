@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Choose your store · Smart Grocery Optimizer{% endblock %}
+{% block content %}
+<h2>Where are you shopping?</h2>
+<p>Choose a store before planning meals or estimating grocery costs. Mountain View Walmart is the only supported external-price location in this version.</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form method="post" class="fields">
+<input type="hidden" name="form_token" value="{{ form_token }}">
+<label class="confirmation"><input type="radio" name="store_id" value="{{ supported_store.id }}" required {% if selected %}checked{% endif %}><span><strong>Walmart — Mountain View, California</strong><br>{{ supported_store.location }}</span></label>
+<p class="notice">Prices are dated crowdsourced observations from this California store, not West Lafayette prices or guaranteed current checkout prices. Missing prices stay unknown.</p>
+<div><button type="submit">Shop at this store</button></div>
+</form>
+<p>Your choice is remembered in this browser for this local database/profile. It becomes the default for the planner and package estimates; it does not fetch prices or select packages.</p>
+<p><a class="button" href="/grocery-list">Build a simple grocery list</a> · <a href="/budget-builder">Plan meals within a budget</a> · <a href="/open-prices">Explore observed prices</a> · <a href="/recipes">Browse recipes</a></p>
+{% endblock %}
